@@ -12,15 +12,13 @@ const (
 	defaultMaxAttempts     = 3
 	defaultDLQQueue        = "invoices_dlq"
 	defaultStatusQueue     = "dte_status"
-	defaultRabbitMQQueue   = "invoices"
 	defaultStage3Queue     = "certificacion-stage3"
 	defaultSIIInsecureProd = false
 )
 
 type Config struct {
-	RabbitMQURI   string
-	RabbitMQQueue string
-	Stage3Queue   string
+	RabbitMQURI string
+	Queue       string
 
 	MongoURI      string
 	MongoDatabase string
@@ -42,8 +40,7 @@ type Config struct {
 func Load() (Config, error) {
 	cfg := Config{
 		RabbitMQURI:   strings.TrimSpace(os.Getenv("RABBITMQ")),
-		RabbitMQQueue: strings.TrimSpace(os.Getenv("RABBITMQ_QUEUE")),
-		Stage3Queue:   strings.TrimSpace(os.Getenv("STAGE3_RABBITMQ_QUEUE")),
+		Queue:         strings.TrimSpace(os.Getenv("RABBITMQ_QUEUE")),
 		MongoURI:      strings.TrimSpace(os.Getenv("MONGO_DB_URI")),
 		MongoDatabase: strings.TrimSpace(os.Getenv("MONGO_DB_DATABASE")),
 
@@ -65,11 +62,8 @@ func Load() (Config, error) {
 		cfg.MongoDatabase = defaultMongoDatabase
 	}
 
-	if cfg.RabbitMQQueue == "" {
-		cfg.RabbitMQQueue = defaultRabbitMQQueue
-	}
-	if cfg.Stage3Queue == "" {
-		cfg.Stage3Queue = defaultStage3Queue
+	if cfg.Queue == "" {
+		cfg.Queue = defaultStage3Queue
 	}
 
 	maxAttemptsRaw := strings.TrimSpace(os.Getenv("MAX_PROCESS_ATTEMPTS"))

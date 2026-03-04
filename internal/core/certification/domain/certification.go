@@ -37,10 +37,13 @@ type Stage2XMLArtifacts struct {
 type Stage3XMLArtifacts struct {
 	RecepcionDTEXMLKey string
 	RecepcionDTEXMLURL string
+	RecepcionDTEXMLPath string
 	EnvioRecibosXMLKey string
 	EnvioRecibosXMLURL string
+	EnvioRecibosXMLPath string
 	ResultadoDTEXMLKey string
 	ResultadoDTEXMLURL string
+	ResultadoDTEXMLPath string
 }
 
 type Certification struct {
@@ -105,9 +108,12 @@ type Certification struct {
 	Stage2DTE56XMLURL             string                                   `bson:"stage2Dte56XmlUrl,omitempty"`
 	Stage3RecepcionDTEXMLKey      string                                   `bson:"stage3RecepcionDteXmlKey,omitempty"`
 	Stage3RecepcionDTEXMLURL      string                                   `bson:"stage3RecepcionDteXmlUrl,omitempty"`
+	Stage3RecepcionDTEXMLPath     string                                   `bson:"stage3RecepcionDteXmlPath,omitempty"`
 	Stage3EnvioRecibosXMLKey      string                                   `bson:"stage3EnvioRecibosXmlKey,omitempty"`
 	Stage3EnvioRecibosXMLURL      string                                   `bson:"stage3EnvioRecibosXmlUrl,omitempty"`
+	Stage3EnvioRecibosXMLPath     string                                   `bson:"stage3EnvioRecibosXmlPath,omitempty"`
 	Stage3ResultadoDTEXMLKey      string                                   `bson:"stage3ResultadoDteXmlKey,omitempty"`
 	Stage3ResultadoDTEXMLURL      string                                   `bson:"stage3ResultadoDteXmlUrl,omitempty"`
+	Stage3ResultadoDTEXMLPath     string                                   `bson:"stage3ResultadoDteXmlPath,omitempty"`
 	CreatedAt                     string                                   `bson:"createdAt"`
 }

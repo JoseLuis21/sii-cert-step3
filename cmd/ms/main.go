@@ -25,7 +25,7 @@ import (
 
 func main() {
 	if err := run(); err != nil {
-		slog.Error("application failed", "err", err)
+		slog.Error("stage3 application failed", "err", err)
 		os.Exit(1)
 	}
 }
@@ -93,13 +93,13 @@ func run() error {
 	siiService := services_sii.NewSiiService()
 
 	appContainer := container.NewContainer(mongoClient, rabbitmqClient, r2Client, certificationService, setTxtParseService, siiService, cfg)
-	h := handler.NewHandler(appContainer)
+	h := handler.NewStage3Handler(appContainer)
 
 	err = h.Run(ctx)
 	if err != nil && !errors.Is(err, context.Canceled) {
 		return err
 	}
 
-	slog.Info("service stopped")
+	slog.Info("stage3 service stopped")
 	return nil
 }

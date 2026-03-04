@@ -1,0 +1,27 @@
+https://www4.sii.cl/pfeInternet/#subirArchivos
+xml1=https://www4.sii.cl/pfeInternet/uploadFile1?re=76326028&dve=3
+
+Form Data
+------WebKitFormBoundaryN0qIhuz1fbxSG1eJ
+Content-Disposition: form-data; name="uploadFormElement"; filename="1_RecepcionDTE_69a84c19d6729995646d3fb5_20260304_164514.xml"
+Content-Type: text/xml
+
+
+------WebKitFormBoundaryN0qIhuz1fbxSG1eJ--
+
+
+xml2=https://www4.sii.cl/pfeInternet/uploadFile2?re=76326028&dve=3
+------WebKitFormBoundaryAWSGh3RD2RfGNd0R
+Content-Disposition: form-data; name="uploadFormElement"; filename="2_EnvioRecibos_69a84c19d6729995646d3fb5_20260304_164514.xml"
+Content-Type: text/xml
+
+
+------WebKitFormBoundaryAWSGh3RD2RfGNd0R--
+
+xml3=https://www4.sii.cl/pfeInternet/uploadFile3?re=76326028&dve=3
+------WebKitFormBoundaryh34571rKtaiSbifr
+Content-Disposition: form-data; name="uploadFormElement"; filename="3_ResultadoDTE_69a84c19d6729995646d3fb5_20260304_164514.xml"
+Content-Type: text/xml
+
+
+------WebKitFormBoundaryh34571rKtaiSbifr--

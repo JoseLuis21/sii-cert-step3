@@ -273,10 +273,13 @@ func (s *CertificationService) UpdateStage3XMLArtifacts(ctx context.Context, cer
 	}
 	artifacts.RecepcionDTEXMLKey = strings.TrimSpace(artifacts.RecepcionDTEXMLKey)
 	artifacts.RecepcionDTEXMLURL = strings.TrimSpace(artifacts.RecepcionDTEXMLURL)
+	artifacts.RecepcionDTEXMLPath = strings.TrimSpace(artifacts.RecepcionDTEXMLPath)
 	artifacts.EnvioRecibosXMLKey = strings.TrimSpace(artifacts.EnvioRecibosXMLKey)
 	artifacts.EnvioRecibosXMLURL = strings.TrimSpace(artifacts.EnvioRecibosXMLURL)
+	artifacts.EnvioRecibosXMLPath = strings.TrimSpace(artifacts.EnvioRecibosXMLPath)
 	artifacts.ResultadoDTEXMLKey = strings.TrimSpace(artifacts.ResultadoDTEXMLKey)
 	artifacts.ResultadoDTEXMLURL = strings.TrimSpace(artifacts.ResultadoDTEXMLURL)
+	artifacts.ResultadoDTEXMLPath = strings.TrimSpace(artifacts.ResultadoDTEXMLPath)
 
 	if artifacts.RecepcionDTEXMLKey == "" || artifacts.EnvioRecibosXMLKey == "" || artifacts.ResultadoDTEXMLKey == "" {
 		return errors.New("stage3 xml artifact keys are required")

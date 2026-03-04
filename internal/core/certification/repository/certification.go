@@ -377,11 +377,20 @@ func (r *CertificationRepositoryMongo) UpdateStage3XMLArtifacts(ctx context.Cont
 		"stage3EnvioRecibosXmlKey": artifacts.EnvioRecibosXMLKey,
 		"stage3ResultadoDteXmlKey": artifacts.ResultadoDTEXMLKey,
 	}
+	if artifacts.RecepcionDTEXMLPath != "" {
+		set["stage3RecepcionDteXmlPath"] = artifacts.RecepcionDTEXMLPath
+	}
 	if artifacts.RecepcionDTEXMLURL != "" {
 		set["stage3RecepcionDteXmlUrl"] = artifacts.RecepcionDTEXMLURL
 	}
+	if artifacts.EnvioRecibosXMLPath != "" {
+		set["stage3EnvioRecibosXmlPath"] = artifacts.EnvioRecibosXMLPath
+	}
 	if artifacts.EnvioRecibosXMLURL != "" {
 		set["stage3EnvioRecibosXmlUrl"] = artifacts.EnvioRecibosXMLURL
+	}
+	if artifacts.ResultadoDTEXMLPath != "" {
+		set["stage3ResultadoDteXmlPath"] = artifacts.ResultadoDTEXMLPath
 	}
 	if artifacts.ResultadoDTEXMLURL != "" {
 		set["stage3ResultadoDteXmlUrl"] = artifacts.ResultadoDTEXMLURL

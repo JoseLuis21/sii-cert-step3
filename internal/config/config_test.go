@@ -28,8 +28,8 @@ func TestLoadDefaultsAndFallbacks(t *testing.T) {
 	if cfg.DTEStatusQueueName != "dte_status" {
 		t.Fatalf("DTEStatusQueueName = %q; want dte_status", cfg.DTEStatusQueueName)
 	}
-	if cfg.Stage3Queue != "certificacion-stage3" {
-		t.Fatalf("Stage3Queue = %q; want certificacion-stage3", cfg.Stage3Queue)
+	if cfg.Queue != "certificacion-stage3" {
+		t.Fatalf("Queue = %q; want certificacion-stage3", cfg.Queue)
 	}
 }
 

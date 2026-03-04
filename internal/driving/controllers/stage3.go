@@ -103,13 +103,19 @@ func (c *Stage3Controller) Process(ctx context.Context, body []byte) (string, er
 	artifacts := domain_certification.Stage3XMLArtifacts{
 		RecepcionDTEXMLKey: recepcionR2Key,
 		RecepcionDTEXMLURL: c.container.Config.PublicXMLURL(recepcionR2Key),
+		RecepcionDTEXMLPath: recepcionPath,
 		EnvioRecibosXMLKey: recibosR2Key,
 		EnvioRecibosXMLURL: c.container.Config.PublicXMLURL(recibosR2Key),
+		EnvioRecibosXMLPath: recibosPath,
 		ResultadoDTEXMLKey: resultadoR2Key,
 		ResultadoDTEXMLURL: c.container.Config.PublicXMLURL(resultadoR2Key),
+		ResultadoDTEXMLPath: resultadoPath,
 	}
 	if err := c.container.CertificationService.UpdateStage3XMLArtifacts(ctx, certificationID, artifacts); err != nil {
 		return "", fmt.Errorf("update stage3 xml artifacts: %w", err)
+	}
+	if err := c.container.CertificationService.UpdateProcessingStatus(ctx, certificationID, "finish"); err != nil {
+		return "", fmt.Errorf("update processing status to finish: %w", err)
 	}
 
 	c.emitEventAsync(certificationID, "stage_3_generated", fmt.Sprintf("Etapa 3 generada y subida a R2: %s | %s | %s", recepcionR2Key, recibosR2Key, resultadoR2Key))

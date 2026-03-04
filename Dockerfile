@@ -16,7 +16,7 @@ RUN go mod tidy
 COPY . .
 
 # Build the application
-RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o ms ./cmd/ms
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o stage3 ./cmd/stage3
 
 # Final stage
 FROM alpine:latest
@@ -43,8 +43,8 @@ RUN apk add --no-cache bash openssl ca-certificates libxml2 libxslt libltdl wget
 
 # Copy the binary from builder
 COPY --from=builder /app/.env .
-COPY --from=builder /app/ms .
+COPY --from=builder /app/stage3 .
 
 
 # Run the application
-CMD ["./ms"]
+CMD ["./stage3"]

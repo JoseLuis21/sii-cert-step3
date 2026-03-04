@@ -18,7 +18,7 @@ func NewStage3Handler(container *container.Container) *Stage3Handler {
 }
 
 func (h *Stage3Handler) Run(ctx context.Context) error {
-	queueName := h.container.Config.Stage3Queue
+	queueName := h.container.Config.Queue
 	if queueName == "" {
 		return fmt.Errorf("stage3 rabbitmq queue name is required")
 	}

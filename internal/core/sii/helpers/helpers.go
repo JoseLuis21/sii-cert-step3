@@ -158,6 +158,85 @@ func runXMLSecSignWithFallback(outputPath, keyPath, certPath, idAttrNode, nodeXP
 	return fmt.Errorf("error signing XML with xmlsec1 (%s)", strings.Join(attemptErrors, " | "))
 }
 
+func runOpenSSLCommand(args ...string) error {
+	var stderr bytes.Buffer
+	cmd := exec.Command("openssl", args...)
+	cmd.Stderr = &stderr
+	if err := cmd.Run(); err != nil {
+		errText := strings.TrimSpace(stderr.String())
+		if errText == "" {
+			errText = err.Error()
+		}
+		return fmt.Errorf("openssl %s: %s", strings.Join(args, " "), errText)
+	}
+	return nil
+}
+
+func runOpenSSLPKCS12WithLegacyFallback(baseArgs []string) error {
+	withLegacy := append(append([]string{}, baseArgs...), "-legacy")
+	if err := runOpenSSLCommand(withLegacy...); err == nil {
+		return nil
+	}
+	return runOpenSSLCommand(baseArgs...)
+}
+
+func xmlLocalName(tag string) string {
+	if idx := strings.Index(tag, ":"); idx >= 0 && idx < len(tag)-1 {
+		return tag[idx+1:]
+	}
+	return tag
+}
+
+func signXMLAllSignatureTemplatesWithFallback(inputPath, outputPath, keyPath, certPath, defaultIDAttrNode string) error {
+	rawXML, err := os.ReadFile(inputPath)
+	if err != nil {
+		return fmt.Errorf("read xml before signing: %w", err)
+	}
+
+	doc := etree.NewDocument()
+	if err := doc.ReadFromBytes(rawXML); err != nil {
+		return fmt.Errorf("parse xml before signing: %w", err)
+	}
+
+	signatures := doc.FindElements("//*[local-name()='Signature']")
+	if len(signatures) == 0 {
+		return runXMLSecSignWithFallback(outputPath, keyPath, certPath, strings.TrimSpace(defaultIDAttrNode), "", inputPath)
+	}
+
+	currentInput := inputPath
+	for i, sig := range signatures {
+		idAttrNode := strings.TrimSpace(defaultIDAttrNode)
+		nodeXPath := ""
+
+		reference := sig.FindElement(".//*[local-name()='Reference']")
+		referenceID := ""
+		if reference != nil {
+			referenceID = strings.TrimPrefix(strings.TrimSpace(reference.SelectAttrValue("URI", "")), "#")
+		}
+		if referenceID != "" {
+			nodeXPath = fmt.Sprintf("//*[local-name()='Signature' and ./*[local-name()='SignedInfo']/*[local-name()='Reference' and @URI='#%s']]", referenceID)
+			target := doc.FindElement(fmt.Sprintf("//*[@ID='%s']", referenceID))
+			if target != nil {
+				if local := strings.TrimSpace(xmlLocalName(target.Tag)); local != "" {
+					idAttrNode = local
+				}
+			}
+		}
+
+		stepOutput := outputPath
+		if i < len(signatures)-1 {
+			stepOutput = filepath.Join(filepath.Dir(outputPath), fmt.Sprintf("signed-step-%d.xml", i+1))
+		}
+
+		if err := runXMLSecSignWithFallback(stepOutput, keyPath, certPath, idAttrNode, nodeXPath, currentInput); err != nil {
+			return fmt.Errorf("sign signature %d/%d: %w", i+1, len(signatures), err)
+		}
+		currentInput = stepOutput
+	}
+
+	return nil
+}
+
 // AddSignatureNodes agrega los nodos de firma XML necesarios
 func AddSignatureNodes(prefix string, uri string) *etree.Element {
 	// Signature Nodes
@@ -1086,64 +1165,37 @@ func SignXMLSimpleWithPKCS12(xmlContent string, cpnModel domain_certification.Ce
 		return "", fmt.Errorf("write xml file: %w", err)
 	}
 
-	args := []string{
-		"--sign",
-		"--output", xmlSignedPath,
-		"--pkcs12", pfxPath,
-		"--pwd", cpnModel.ClaveCertificado,
+	certLeafRawPath := filepath.Join(tmpDir, "cert_leaf_raw.pem")
+	certLeafPath := filepath.Join(tmpDir, "cert_leaf.pem")
+	keyPemPath := filepath.Join(tmpDir, "key.pem")
+	keyRsaPath := filepath.Join(tmpDir, "key_rsa.pem")
+
+	if err := runOpenSSLPKCS12WithLegacyFallback([]string{
+		"pkcs12",
+		"-in", pfxPath,
+		"-clcerts", "-nokeys",
+		"-out", certLeafRawPath,
+		"-passin", fmt.Sprintf("pass:%s", cpnModel.ClaveCertificado),
+	}); err != nil {
+		return "", fmt.Errorf("simple xmlsec sign: extract cert: %w", err)
 	}
-	if strings.TrimSpace(idAttrNode) != "" {
-		args = append(args, "--id-attr:ID", strings.TrimSpace(idAttrNode))
+	if err := runOpenSSLCommand("x509", "-in", certLeafRawPath, "-out", certLeafPath); err != nil {
+		return "", fmt.Errorf("simple xmlsec sign: normalize cert: %w", err)
 	}
-	args = append(args, xmlPath)
-
-	var stderr bytes.Buffer
-	cmd := exec.Command("xmlsec1", args...)
-	cmd.Stderr = &stderr
-	if err := cmd.Run(); err != nil {
-		primaryErr := strings.TrimSpace(stderr.String())
-		if primaryErr == "" {
-			primaryErr = err.Error()
-		}
-
-		// Fallback compatible con builds de xmlsec1 que no soportan bien --pkcs12/--pwd:
-		// se extrae cert/key vía openssl y se firma con --privkey-pem.
-		certLeafRawPath := filepath.Join(tmpDir, "cert_leaf_raw.pem")
-		certLeafPath := filepath.Join(tmpDir, "cert_leaf.pem")
-		keyPemPath := filepath.Join(tmpDir, "key.pem")
-		keyRsaPath := filepath.Join(tmpDir, "key_rsa.pem")
-
-		fallbackCmd := exec.Command("openssl", "pkcs12",
-			"-in", pfxPath,
-			"-clcerts", "-nokeys",
-			"-out", certLeafRawPath,
-			"-passin", fmt.Sprintf("pass:%s", cpnModel.ClaveCertificado),
-			"-legacy",
-		)
-		if fallbackErr := fallbackCmd.Run(); fallbackErr != nil {
-			return "", fmt.Errorf("simple xmlsec sign: %s | fallback extract cert: %v", primaryErr, fallbackErr)
-		}
-		fallbackCmd = exec.Command("openssl", "x509", "-in", certLeafRawPath, "-out", certLeafPath)
-		if fallbackErr := fallbackCmd.Run(); fallbackErr != nil {
-			return "", fmt.Errorf("simple xmlsec sign: %s | fallback normalize cert: %v", primaryErr, fallbackErr)
-		}
-		fallbackCmd = exec.Command("openssl", "pkcs12",
-			"-in", pfxPath,
-			"-nocerts", "-nodes",
-			"-out", keyPemPath,
-			"-passin", fmt.Sprintf("pass:%s", cpnModel.ClaveCertificado),
-			"-legacy",
-		)
-		if fallbackErr := fallbackCmd.Run(); fallbackErr != nil {
-			return "", fmt.Errorf("simple xmlsec sign: %s | fallback extract key: %v", primaryErr, fallbackErr)
-		}
-		fallbackCmd = exec.Command("openssl", "pkey", "-in", keyPemPath, "-traditional", "-out", keyRsaPath)
-		if fallbackErr := fallbackCmd.Run(); fallbackErr != nil {
-			return "", fmt.Errorf("simple xmlsec sign: %s | fallback convert key: %v", primaryErr, fallbackErr)
-		}
-		if fallbackErr := runXMLSecSignWithFallback(xmlSignedPath, keyRsaPath, certLeafPath, strings.TrimSpace(idAttrNode), "", xmlPath); fallbackErr != nil {
-			return "", fmt.Errorf("simple xmlsec sign: %s | fallback xmlsec sign: %v", primaryErr, fallbackErr)
-		}
+	if err := runOpenSSLPKCS12WithLegacyFallback([]string{
+		"pkcs12",
+		"-in", pfxPath,
+		"-nocerts", "-nodes",
+		"-out", keyPemPath,
+		"-passin", fmt.Sprintf("pass:%s", cpnModel.ClaveCertificado),
+	}); err != nil {
+		return "", fmt.Errorf("simple xmlsec sign: extract key: %w", err)
+	}
+	if err := runOpenSSLCommand("pkey", "-in", keyPemPath, "-traditional", "-out", keyRsaPath); err != nil {
+		return "", fmt.Errorf("simple xmlsec sign: convert key: %w", err)
+	}
+	if err := signXMLAllSignatureTemplatesWithFallback(xmlPath, xmlSignedPath, keyRsaPath, certLeafPath, strings.TrimSpace(idAttrNode)); err != nil {
+		return "", fmt.Errorf("simple xmlsec sign: %w", err)
 	}
 
 	signedBytes, err := os.ReadFile(xmlSignedPath)
