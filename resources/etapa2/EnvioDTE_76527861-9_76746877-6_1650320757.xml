@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<EnvioDTE xmlns="http://www.sii.cl/SiiDte" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sii.cl/SiiDte EnvioDTE_v10.xsd" version="1.0">
+  <SetDTE ID="LibreDTE_SetDoc">
+    <Caratula version="1.0">
+      <RutEmisor>76527861-9</RutEmisor>
+      <RutEnvia>15576042-7</RutEnvia>
+      <RutReceptor>60803000-K</RutReceptor>
+      <FchResol>2022-04-05</FchResol>
+      <NroResol>0</NroResol>
+      <TmstFirmaEnv>2022-04-18T18:25:57</TmstFirmaEnv>
+      <SubTotDTE>
+        <TpoDTE>33</TpoDTE>
+        <NroDTE>1</NroDTE>
+      </SubTotDTE>
+      <SubTotDTE>
+        <TpoDTE>61</TpoDTE>
+        <NroDTE>1</NroDTE>
+      </SubTotDTE>
+      <SubTotDTE>
+        <TpoDTE>56</TpoDTE>
+        <NroDTE>1</NroDTE>
+      </SubTotDTE>
+    </Caratula>
+    <DTE version="1.0">
+  <Documento ID="LibreDTE_T33F9">
+    <Encabezado>
+      <IdDoc>
+        <TipoDTE>33</TipoDTE>
+        <Folio>9</Folio>
+        <FchEmis>2022-04-18</FchEmis>
+        <TpoTranVenta>1</TpoTranVenta>
+      </IdDoc>
+      <Emisor>
+        <RUTEmisor>76527861-9</RUTEmisor>
+        <RznSoc>COMERCIALIZADORA FRUTOS DEL CAMPO SPA</RznSoc>
+        <GiroEmis>Venta al por menor de alimentos en comercios especializados (almacenes pequeños</GiroEmis>
+        <CorreoEmisor>frutosdelcampospa1983@gmail.com</CorreoEmisor>
+        <Acteco>472101</Acteco>
+        <DirOrigen>E. RAMIREZ 305</DirOrigen>
+        <CmnaOrigen>Paillaco</CmnaOrigen>
+      </Emisor>
+      <Receptor>
+        <RUTRecep>76746877-6</RUTRecep>
+        <RznSocRecep>SERVICIOS INFORMATICOS BICOM LIMITADA</RznSocRecep>
+        <GiroRecep>VENTA AL POR MENOR DE COMPUTADORES, EQUI</GiroRecep>
+        <Contacto>+56 2 28402570</Contacto>
+        <CorreoRecep>contacto@bicom.cl</CorreoRecep>
+        <DirRecep>Hendaya 60 Piso 11, Las Condes - Laguna  Verde 1979, Puerto Montt</DirRecep>
+        <CmnaRecep>Puerto Montt</CmnaRecep>
+      </Receptor>
+      <Totales>
+        <MntNeto>70000</MntNeto>
+        <TasaIVA>19</TasaIVA>
+        <IVA>13300</IVA>
+        <MntTotal>83300</MntTotal>
+      </Totales>
+    </Encabezado>
+    <Detalle>
+      <NroLinDet>1</NroLinDet>
+      <NmbItem>Ubiquiti Loco M5</NmbItem>
+      <QtyItem>2</QtyItem>
+      <PrcItem>35000</PrcItem>
+      <MontoItem>70000</MontoItem>
+    </Detalle>
+    <TED version="1.0">
+  <DD>
+    <RE>76527861-9</RE>
+    <TD>33</TD>
+    <F>9</F>
+    <FE>2022-04-18</FE>
+    <RR>76746877-6</RR>
+    <RSR>SERVICIOS INFORMATICOS BICOM LIMITADA</RSR>
+    <MNT>83300</MNT>
+    <IT1>Ubiquiti Loco M5</IT1>
+    <CAF version="1.0">
+<DA>
+<RE>76527861-9</RE>
+<RS>COMERCIALIZADORA FRUTOS DEL CAMPO SPA</RS>
+<TD>33</TD>
+<RNG><D>1</D><H>100</H></RNG>
+<FA>2022-04-18</FA>
+<RSAPK><M>6rjgAXssTPXUmgWK5XppoOUeB9mJTb/maQWSQNzFvaoVYHBTP34fWjAVejFGnfSIoizyF4HN5zHl+bYdTJ/RGQ==</M><E>Aw==</E></RSAPK>
+<IDK>100</IDK>
+</DA>
+<FRMA algoritmo="SHA1withRSA">aDiRp8TDOpXGrj6Y3ujpPULn+ZuAhyPvM/X6edimc7KBvanBp8Omz/qkQSjjFtnN2QFZkzpuPcW2NER9mhS+Ug==</FRMA>
+</CAF>
+    <TSTED>2022-04-18T18:25:57</TSTED>
+  </DD>
+  <FRMT algoritmo="SHA1withRSA">B014MvaTUvsUT660TxV5WQHJCIVp/SrZT13oQaKwxZPgkm3i0oKfekjyIOlkKV9ZQoRIQDS6V8HmYGUTF36CNA==</FRMT>
+</TED>
+  <TmstFirma>2022-04-18T18:25:57</TmstFirma></Documento>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo xmlns="http://www.w3.org/2000/09/xmldsig#"><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/><Reference URI="#LibreDTE_T33F9"><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/><DigestValue>IjiGU+y6WG3AVjfVHQ9GeVnh8E0=</DigestValue></Reference></SignedInfo><SignatureValue>gDsVgF/7BOMHalSknlguygV+GNOW14i16JuDvL7E6NxT9MB6c0pkZCkiYLJjaTe5
+i6sNNCG0eUGJ0lNRh8Up3WDdHKdp0AJGyJQGo2Nyk0IkL6s1F/OrW22Eq2IIefxt
+gXeZE+cNe4I+MgxM26kEpkzO7+iyv8rHRhyufZPe4GtrxOCrjhHXcTQHcAwq9bUw
+seTWc1s/nGDw1qh7RscIbS6WAIBX4y6Iqt28GqaD2GeALSVqxTuL6MyHCR+15TVZ
+wS10BnxzrJIp41N0dzt8KwThFJk39d9Fw1sEnDQQF2fpZnn3EuJlU8kr058A8hHX
+QwtlE/JGCDfzeKAa1vaEhQ==</SignatureValue><KeyInfo><KeyValue><RSAKeyValue><Modulus>kE1GHKlz7fSvAUFAP6x/8nhtQ+3bQRjoDRY+L8tkRvAzMOoOe11qA86Oj65OV5uh
+e6cTBTLe7YXaconszej9XTuBtTFRidHYn4d5uTrrW7UADOsixeNg1qJpPRIMqS4r
+lZwYC9GwATlLO9U3oDpoMiCtA2ThWxg0XojEt3gTOJoUUR7IY6Ajb5B4wqdpfXnk
+aUVrnBdRqe3vH0lAAD0OwpBVqUe21hLWhk4ZXRdNIHz5plz+fwgP8aRiImRKqdSM
+nQJkPGdWSvZKr4rrMphigLy8Dg3Cy4XGA1YIVQ5m3UdvzxfqH+3iGXAmYZIj1/29
+bavl/M2puyNC8BxnEXaXkw==</Modulus><Exponent>AQAB</Exponent></RSAKeyValue></KeyValue><X509Data><X509Certificate>MIIHvTCCBaWgAwIBAgIKIVUnIQABAAC9LzANBgkqhkiG9w0BAQsFADCBvzELMAkG
+A1UEBhMCQ0wxHTAbBgNVBAgTFFJlZ2lvbiBNZXRyb3BvbGl0YW5hMREwDwYDVQQH
+EwhTYW50aWFnbzEUMBIGA1UEChMLRS1DRVJUQ0hJTEUxIDAeBgNVBAsTF0F1dG9y
+aWRhZCBDZXJ0aWZpY2Fkb3JhMR4wHAYDVQQDExVFLUNFUlRDSElMRSBDQSBGRVMg
+MDIxJjAkBgkqhkiG9w0BCQEWF3NjbGllbnRlQGUtY2VydGNoaWxlLmNsMB4XDTIy
+MDMzMDE0MDg1N1oXDTI0MDMyOTE0MDg1N1owgbkxCzAJBgNVBAYTAkNMMRIwEAYD
+VQQIDAlMT1MgUsONT1MxETAPBgNVBAcTCFZBTERJVklBMSYwJAYDVQQKEx1NQVJJ
+QSBJTkVTICBDQVNUSUxMTyBGT0lUWklDSzEKMAgGA1UECwwBKjEmMCQGA1UEAxMd
+TUFSSUEgSU5FUyAgQ0FTVElMTE8gRk9JVFpJQ0sxJzAlBgkqhkiG9w0BCQEWGFNF
+UkNPTlBBSUxMQUNPQEdNQUlMLkNPTTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCC
+AQoCggEBAJBNRhypc+30rwFBQD+sf/J4bUPt20EY6A0WPi/LZEbwMzDqDntdagPO
+jo+uTleboXunEwUy3u2F2nKJ7M3o/V07gbUxUYnR2J+Hebk661u1AAzrIsXjYNai
+aT0SDKkuK5WcGAvRsAE5SzvVN6A6aDIgrQNk4VsYNF6IxLd4EziaFFEeyGOgI2+Q
+eMKnaX155GlFa5wXUant7x9JQAA9DsKQValHttYS1oZOGV0XTSB8+aZc/n8ID/Gk
+YiJkSqnUjJ0CZDxnVkr2Sq+K6zKYYoC8vA4NwsuFxgNWCFUOZt1Hb88X6h/t4hlw
+JmGSI9f9vW2r5fzNqbsjQvAcZxF2l5MCAwEAAaOCAr0wggK5MIIBXwYDVR0gBIIB
+VjCCAVIwggFOBggrBgEEAcNSBTCCAUAwPQYIKwYBBQUHAgEWMWh0dHBzOi8vd3d3
+LmUtY2VydGNoaWxlLmNsL3BvbGl0aWNhcy15LXByYWN0aWNhcy8wgf4GCCsGAQUF
+BwICMIHxHoHuAEUAbAAgAHIAZQBzAHAAbwBuAGQAZQByACAAZQBzAHQAZQAgAGYA
+bwByAG0AdQBsAGEAcgBpAG8AIABlAHMAIAB1AG4AIAByAGUAcQB1AGkAcwBpAHQA
+bwAgAGkAbgBkAGkAcwBwAGUAbgBzAGEAYgBsAGUAIABwAGEAcgBhACAAZABhAHIA
+IABpAG4AaQBjAGkAbwAgAGEAbAAgAHAAcgBvAGMAZQBzAG8AIABkAGUAIABjAGUA
+cgB0AGkAZgBpAGMAYQBjAGkA8wBuAC4AIABQAG8AcwB0AGUAcgBpAG8AcgBtAGUA
+bgB0AGUALDAdBgNVHQ4EFgQUvtWyanHBp7OVKhvaw+Sh8KzNfg4wCwYDVR0PBAQD
+AgTwMCMGA1UdEQQcMBqgGAYIKwYBBAHBAQGgDBYKMTU1NzYwNDItNzAfBgNVHSME
+GDAWgBR01iGz9FroLXy7WQZjQ+9ptDqTBDBABgNVHR8EOTA3MDWgM6Axhi9odHRw
+Oi8vY3JsLmVjZXJ0Y2hpbGUuY2wvRS1DRVJUQ0hJTEVDQUZFUzAyLmNybDA9Bggr
+BgEFBQcBAQQxMC8wLQYIKwYBBQUHMAGGIWh0dHA6Ly9vY3NwZmVzLmVjZXJ0Y2hp
+bGUuY2wvb2NzcDA8BgkrBgEEAYI3FQcELzAtBiUrBgEEAYI3FQiB3dJNl9Q6homd
+BoeIzm+Dr8xgRYbvml6G549RAgFkAgEHMCMGA1UdEgQcMBqgGAYIKwYBBAHBAQKg
+DBYKOTY5MjgxODAtNTANBgkqhkiG9w0BAQsFAAOCAgEANjupzCAc6+BpICPpTVaQ
+ekdwELnJSbGGSoEfb5mDofQiC59HstUZik97UWiBCfO2LQfEQ5f/6iwlQoh39sv9
+9NsqnOWDuHs5YvKICg0yv0e70dFxAvDWvt61VUh/TMg5RUQEPoJhtVrmNeamM4bw
+twQC/07dmBxhIbF+zeferUo7We1PFRfF9TSTBTHYGS8vYY85SKZNVN4LYojkxn1a
+ED0NxrkrSmNSirgNFm9JT/uLLIiuD/f9Z9tqzQ2AZZN24auYBeSeBxu8DQ8hxWDE
+2UAZHGembZAuJjLNOekb6TUg/bOqMD77o8lx9LYo4ecXB++L5PJBN8ifut/pnr1G
+gmzXzUBBORM0LvVBdO6K/EvGBhOKBeDxRCmTlLhn6qRlEdrc+W4mzUkin80jZ6lb
+DmD0+DKmq2qhWCBP+BaAvmFiY6cjU/rEPVVJAtbEIu0UmGCoGkS1O1Y5ilFoKoyw
+ObwHhqyl3n38Uj+UOC4Aqbc2kl2mytzWVwJcrGyC96Y1uUktUUAg+2xIwyjQGlSE
+/NY6JYPeZcq9vtMtyIR5Djb7G17wIbwRyTTsaCF+0m4pCKEM3hA/GLMYb1oq+r2v
+ZzlvbrN8Ej4pZLfCHPshoesSzVL8IxkdfwdGbJpH1yR+9jg2Igiaps4o3Yi0F38l
+MUnnT0Bq5hmirhDmaBqjKEw=</X509Certificate></X509Data></KeyInfo></Signature></DTE>
+<DTE version="1.0">
+  <Documento ID="LibreDTE_T61F9">
+    <Encabezado>
+      <IdDoc>
+        <TipoDTE>61</TipoDTE>
+        <Folio>9</Folio>
+        <FchEmis>2022-04-18</FchEmis>
+        <TpoTranVenta>1</TpoTranVenta>
+      </IdDoc>
+      <Emisor>
+        <RUTEmisor>76527861-9</RUTEmisor>
+        <RznSoc>COMERCIALIZADORA FRUTOS DEL CAMPO SPA</RznSoc>
+        <GiroEmis>Venta al por menor de alimentos en comercios especializados (almacenes pequeños</GiroEmis>
+        <CorreoEmisor>frutosdelcampospa1983@gmail.com</CorreoEmisor>
+        <Acteco>472101</Acteco>
+        <DirOrigen>E. RAMIREZ 305</DirOrigen>
+        <CmnaOrigen>Paillaco</CmnaOrigen>
+      </Emisor>
+      <Receptor>
+        <RUTRecep>76746877-6</RUTRecep>
+        <RznSocRecep>SERVICIOS INFORMATICOS BICOM LIMITADA</RznSocRecep>
+        <GiroRecep>VENTA AL POR MENOR DE COMPUTADORES, EQUI</GiroRecep>
+        <Contacto>+56 2 28402570</Contacto>
+        <CorreoRecep>contacto@bicom.cl</CorreoRecep>
+        <DirRecep>Hendaya 60 Piso 11, Las Condes - Laguna  Verde 1979, Puerto Montt</DirRecep>
+        <CmnaRecep>Puerto Montt</CmnaRecep>
+      </Receptor>
+      <Totales>
+        <MntNeto>35000</MntNeto>
+        <MntExe>0</MntExe>
+        <TasaIVA>19</TasaIVA>
+        <IVA>6650</IVA>
+        <MntTotal>41650</MntTotal>
+      </Totales>
+    </Encabezado>
+    <Detalle>
+      <NroLinDet>1</NroLinDet>
+      <NmbItem>Ubiquiti Loco M5</NmbItem>
+      <QtyItem>1</QtyItem>
+      <PrcItem>35000</PrcItem>
+      <MontoItem>35000</MontoItem>
+    </Detalle>
+    <Referencia>
+      <NroLinRef>1</NroLinRef>
+      <TpoDocRef>33</TpoDocRef>
+      <FolioRef>9</FolioRef>
+      <FchRef>2022-04-18</FchRef>
+      <CodRef>3</CodRef>
+      <RazonRef>Devolucion mercaderia</RazonRef>
+    </Referencia>
+    <TED version="1.0">
+  <DD>
+    <RE>76527861-9</RE>
+    <TD>61</TD>
+    <F>9</F>
+    <FE>2022-04-18</FE>
+    <RR>76746877-6</RR>
+    <RSR>SERVICIOS INFORMATICOS BICOM LIMITADA</RSR>
+    <MNT>41650</MNT>
+    <IT1>Ubiquiti Loco M5</IT1>
+    <CAF version="1.0">
+<DA>
+<RE>76527861-9</RE>
+<RS>COMERCIALIZADORA FRUTOS DEL CAMPO SPA</RS>
+<TD>61</TD>
+<RNG><D>1</D><H>100</H></RNG>
+<FA>2022-04-18</FA>
+<RSAPK><M>umEcGhoQPRN4UbckOrw8RE32ES70ciSuTwS7Judxi4KHCgZqvJ9hyHZxbZzwmXylnbzUwyVu7pZoVHfFhtJ7FQ==</M><E>Aw==</E></RSAPK>
+<IDK>100</IDK>
+</DA>
+<FRMA algoritmo="SHA1withRSA">OU7ejMUyt5AvySHNKY7S08I6MDcAOY7Zo+RMdWprXDYjs1RGz/y5bQA2u/S7M8i0nE44xB0nKq//Ev1+atYJ5w==</FRMA>
+</CAF>
+    <TSTED>2022-04-18T18:25:57</TSTED>
+  </DD>
+  <FRMT algoritmo="SHA1withRSA">LaHPYHGyB00pzko1gOq3uzqnFQzBy/G7dIZfgL+0nbTwVM5lNbk+r+3Wjvk1GzBpkTJNTxBpdW1AB8mfyDM/sw==</FRMT>
+</TED>
+  <TmstFirma>2022-04-18T18:25:57</TmstFirma></Documento>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo xmlns="http://www.w3.org/2000/09/xmldsig#"><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/><Reference URI="#LibreDTE_T61F9"><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/><DigestValue>fHUUVd1SEiuNZAc6ZNYcl+3O3uU=</DigestValue></Reference></SignedInfo><SignatureValue>Dne2ZJh0DcK+V2pRFBDE7H/FDC7sCo2OIih1xJnR5nuffsbV3rHTxE91hY7BrjEH
+wk9gJ3OU28YAjfY3VGc38hRdSgR8xY7Z4C8rFf/5xcjPtbCmrtbV25sObvBCf8QM
+ZLptWTBaniZb/xnUnq/aFuQgKYapXFMuKikA24BReOqy0UjHLpf1fUs5/JMilzmP
+Y8BfdWhhNijxpYVbSqSjWl5qVraCrz48YWzFgLNjd16HkXtgTMQZ7RGx8sAJFMh2
+O88WP5fDOeusawnqHkLd1YzUzo70+NWlXKD7cXYIZ/IsXbVPoJlR+RJlFc34USu2
+axi3sBZYmRazE7ZuCVeEQA==</SignatureValue><KeyInfo><KeyValue><RSAKeyValue><Modulus>kE1GHKlz7fSvAUFAP6x/8nhtQ+3bQRjoDRY+L8tkRvAzMOoOe11qA86Oj65OV5uh
+e6cTBTLe7YXaconszej9XTuBtTFRidHYn4d5uTrrW7UADOsixeNg1qJpPRIMqS4r
+lZwYC9GwATlLO9U3oDpoMiCtA2ThWxg0XojEt3gTOJoUUR7IY6Ajb5B4wqdpfXnk
+aUVrnBdRqe3vH0lAAD0OwpBVqUe21hLWhk4ZXRdNIHz5plz+fwgP8aRiImRKqdSM
+nQJkPGdWSvZKr4rrMphigLy8Dg3Cy4XGA1YIVQ5m3UdvzxfqH+3iGXAmYZIj1/29
+bavl/M2puyNC8BxnEXaXkw==</Modulus><Exponent>AQAB</Exponent></RSAKeyValue></KeyValue><X509Data><X509Certificate>MIIHvTCCBaWgAwIBAgIKIVUnIQABAAC9LzANBgkqhkiG9w0BAQsFADCBvzELMAkG
+A1UEBhMCQ0wxHTAbBgNVBAgTFFJlZ2lvbiBNZXRyb3BvbGl0YW5hMREwDwYDVQQH
+EwhTYW50aWFnbzEUMBIGA1UEChMLRS1DRVJUQ0hJTEUxIDAeBgNVBAsTF0F1dG9y
+aWRhZCBDZXJ0aWZpY2Fkb3JhMR4wHAYDVQQDExVFLUNFUlRDSElMRSBDQSBGRVMg
+MDIxJjAkBgkqhkiG9w0BCQEWF3NjbGllbnRlQGUtY2VydGNoaWxlLmNsMB4XDTIy
+MDMzMDE0MDg1N1oXDTI0MDMyOTE0MDg1N1owgbkxCzAJBgNVBAYTAkNMMRIwEAYD
+VQQIDAlMT1MgUsONT1MxETAPBgNVBAcTCFZBTERJVklBMSYwJAYDVQQKEx1NQVJJ
+QSBJTkVTICBDQVNUSUxMTyBGT0lUWklDSzEKMAgGA1UECwwBKjEmMCQGA1UEAxMd
+TUFSSUEgSU5FUyAgQ0FTVElMTE8gRk9JVFpJQ0sxJzAlBgkqhkiG9w0BCQEWGFNF
+UkNPTlBBSUxMQUNPQEdNQUlMLkNPTTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCC
+AQoCggEBAJBNRhypc+30rwFBQD+sf/J4bUPt20EY6A0WPi/LZEbwMzDqDntdagPO
+jo+uTleboXunEwUy3u2F2nKJ7M3o/V07gbUxUYnR2J+Hebk661u1AAzrIsXjYNai
+aT0SDKkuK5WcGAvRsAE5SzvVN6A6aDIgrQNk4VsYNF6IxLd4EziaFFEeyGOgI2+Q
+eMKnaX155GlFa5wXUant7x9JQAA9DsKQValHttYS1oZOGV0XTSB8+aZc/n8ID/Gk
+YiJkSqnUjJ0CZDxnVkr2Sq+K6zKYYoC8vA4NwsuFxgNWCFUOZt1Hb88X6h/t4hlw
+JmGSI9f9vW2r5fzNqbsjQvAcZxF2l5MCAwEAAaOCAr0wggK5MIIBXwYDVR0gBIIB
+VjCCAVIwggFOBggrBgEEAcNSBTCCAUAwPQYIKwYBBQUHAgEWMWh0dHBzOi8vd3d3
+LmUtY2VydGNoaWxlLmNsL3BvbGl0aWNhcy15LXByYWN0aWNhcy8wgf4GCCsGAQUF
+BwICMIHxHoHuAEUAbAAgAHIAZQBzAHAAbwBuAGQAZQByACAAZQBzAHQAZQAgAGYA
+bwByAG0AdQBsAGEAcgBpAG8AIABlAHMAIAB1AG4AIAByAGUAcQB1AGkAcwBpAHQA
+bwAgAGkAbgBkAGkAcwBwAGUAbgBzAGEAYgBsAGUAIABwAGEAcgBhACAAZABhAHIA
+IABpAG4AaQBjAGkAbwAgAGEAbAAgAHAAcgBvAGMAZQBzAG8AIABkAGUAIABjAGUA
+cgB0AGkAZgBpAGMAYQBjAGkA8wBuAC4AIABQAG8AcwB0AGUAcgBpAG8AcgBtAGUA
+bgB0AGUALDAdBgNVHQ4EFgQUvtWyanHBp7OVKhvaw+Sh8KzNfg4wCwYDVR0PBAQD
+AgTwMCMGA1UdEQQcMBqgGAYIKwYBBAHBAQGgDBYKMTU1NzYwNDItNzAfBgNVHSME
+GDAWgBR01iGz9FroLXy7WQZjQ+9ptDqTBDBABgNVHR8EOTA3MDWgM6Axhi9odHRw
+Oi8vY3JsLmVjZXJ0Y2hpbGUuY2wvRS1DRVJUQ0hJTEVDQUZFUzAyLmNybDA9Bggr
+BgEFBQcBAQQxMC8wLQYIKwYBBQUHMAGGIWh0dHA6Ly9vY3NwZmVzLmVjZXJ0Y2hp
+bGUuY2wvb2NzcDA8BgkrBgEEAYI3FQcELzAtBiUrBgEEAYI3FQiB3dJNl9Q6homd
+BoeIzm+Dr8xgRYbvml6G549RAgFkAgEHMCMGA1UdEgQcMBqgGAYIKwYBBAHBAQKg
+DBYKOTY5MjgxODAtNTANBgkqhkiG9w0BAQsFAAOCAgEANjupzCAc6+BpICPpTVaQ
+ekdwELnJSbGGSoEfb5mDofQiC59HstUZik97UWiBCfO2LQfEQ5f/6iwlQoh39sv9
+9NsqnOWDuHs5YvKICg0yv0e70dFxAvDWvt61VUh/TMg5RUQEPoJhtVrmNeamM4bw
+twQC/07dmBxhIbF+zeferUo7We1PFRfF9TSTBTHYGS8vYY85SKZNVN4LYojkxn1a
+ED0NxrkrSmNSirgNFm9JT/uLLIiuD/f9Z9tqzQ2AZZN24auYBeSeBxu8DQ8hxWDE
+2UAZHGembZAuJjLNOekb6TUg/bOqMD77o8lx9LYo4ecXB++L5PJBN8ifut/pnr1G
+gmzXzUBBORM0LvVBdO6K/EvGBhOKBeDxRCmTlLhn6qRlEdrc+W4mzUkin80jZ6lb
+DmD0+DKmq2qhWCBP+BaAvmFiY6cjU/rEPVVJAtbEIu0UmGCoGkS1O1Y5ilFoKoyw
+ObwHhqyl3n38Uj+UOC4Aqbc2kl2mytzWVwJcrGyC96Y1uUktUUAg+2xIwyjQGlSE
+/NY6JYPeZcq9vtMtyIR5Djb7G17wIbwRyTTsaCF+0m4pCKEM3hA/GLMYb1oq+r2v
+ZzlvbrN8Ej4pZLfCHPshoesSzVL8IxkdfwdGbJpH1yR+9jg2Igiaps4o3Yi0F38l
+MUnnT0Bq5hmirhDmaBqjKEw=</X509Certificate></X509Data></KeyInfo></Signature></DTE>
+<DTE version="1.0">
+  <Documento ID="LibreDTE_T56F9">
+    <Encabezado>
+      <IdDoc>
+        <TipoDTE>56</TipoDTE>
+        <Folio>9</Folio>
+        <FchEmis>2022-04-18</FchEmis>
+        <TpoTranVenta>1</TpoTranVenta>
+      </IdDoc>
+      <Emisor>
+        <RUTEmisor>76527861-9</RUTEmisor>
+        <RznSoc>COMERCIALIZADORA FRUTOS DEL CAMPO SPA</RznSoc>
+        <GiroEmis>Venta al por menor de alimentos en comercios especializados (almacenes pequeños</GiroEmis>
+        <CorreoEmisor>frutosdelcampospa1983@gmail.com</CorreoEmisor>
+        <Acteco>472101</Acteco>
+        <DirOrigen>E. RAMIREZ 305</DirOrigen>
+        <CmnaOrigen>Paillaco</CmnaOrigen>
+      </Emisor>
+      <Receptor>
+        <RUTRecep>76746877-6</RUTRecep>
+        <RznSocRecep>SERVICIOS INFORMATICOS BICOM LIMITADA</RznSocRecep>
+        <GiroRecep>VENTA AL POR MENOR DE COMPUTADORES, EQUI</GiroRecep>
+        <Contacto>+56 2 28402570</Contacto>
+        <CorreoRecep>contacto@bicom.cl</CorreoRecep>
+        <DirRecep>Hendaya 60 Piso 11, Las Condes - Laguna  Verde 1979, Puerto Montt</DirRecep>
+        <CmnaRecep>Puerto Montt</CmnaRecep>
+      </Receptor>
+      <Totales>
+        <MntNeto>35000</MntNeto>
+        <MntExe>0</MntExe>
+        <TasaIVA>19</TasaIVA>
+        <IVA>6650</IVA>
+        <MntTotal>41650</MntTotal>
+      </Totales>
+    </Encabezado>
+    <Detalle>
+      <NroLinDet>1</NroLinDet>
+      <NmbItem>Ubiquiti Loco M2</NmbItem>
+      <QtyItem>1</QtyItem>
+      <PrcItem>35000</PrcItem>
+      <MontoItem>35000</MontoItem>
+    </Detalle>
+    <Referencia>
+      <NroLinRef>1</NroLinRef>
+      <TpoDocRef>61</TpoDocRef>
+      <FolioRef>9</FolioRef>
+      <FchRef>2022-04-18</FchRef>
+      <CodRef>1</CodRef>
+      <RazonRef>Anula nota de credito electronica</RazonRef>
+    </Referencia>
+    <TED version="1.0">
+  <DD>
+    <RE>76527861-9</RE>
+    <TD>56</TD>
+    <F>9</F>
+    <FE>2022-04-18</FE>
+    <RR>76746877-6</RR>
+    <RSR>SERVICIOS INFORMATICOS BICOM LIMITADA</RSR>
+    <MNT>41650</MNT>
+    <IT1>Ubiquiti Loco M2</IT1>
+    <CAF version="1.0">
+<DA>
+<RE>76527861-9</RE>
+<RS>COMERCIALIZADORA FRUTOS DEL CAMPO SPA</RS>
+<TD>56</TD>
+<RNG><D>1</D><H>100</H></RNG>
+<FA>2022-04-18</FA>
+<RSAPK><M>pm0QW0VWv9Npc2Wd3UZ7fhNt2N6rwvDo58KbJQUXBmaAHJHlmRyDbeXM5SmEmlBX8+7B7xq3jwbAzuzisuMxPQ==</M><E>Aw==</E></RSAPK>
+<IDK>100</IDK>
+</DA>
+<FRMA algoritmo="SHA1withRSA">BbNtt1eFU/jjz64FLVDai6kW3DgiLe8JCyCcnoQiws+KHRijPk5esifVrC5ed3dKW8zTlRVlRZ40Y35XsO5q0A==</FRMA>
+</CAF>
+    <TSTED>2022-04-18T18:25:57</TSTED>
+  </DD>
+  <FRMT algoritmo="SHA1withRSA">QYNkPotZ/2lF+QgxA1L7IbdGYIg3JxHe/oGAPUgTwJOWKJDxMY40uV03gsU2huU8FR7G8cjZCuBEyPo83Yrmlg==</FRMT>
+</TED>
+  <TmstFirma>2022-04-18T18:25:57</TmstFirma></Documento>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo xmlns="http://www.w3.org/2000/09/xmldsig#"><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/><Reference URI="#LibreDTE_T56F9"><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/><DigestValue>bnhf28Lp/M4dO/A61jUVLBGa6v4=</DigestValue></Reference></SignedInfo><SignatureValue>EoVWCXAs9Esl1BlAs7DbXrMKGADTPFy5eSyN+/r/pDv6AVX6+FOtL5sfpYWS9PIM
+/5O+kdfydCjS/3thpW0weRI33XewtS/si8yIouLiN6xkqbrof/od81BlxA+Tbu6w
+sPqIBEmsPSTg6WkvvejBUbD21vVaWioI68ySOmorwElJgDb132HYXfy+SbYb6yVX
+0x6S12HaQsDOw8+5+4BUipqSVbC0r942AFVsd31mEFeoudJCZcry5ONr4SLvW96r
+FBDOzsdck1FJWKTlHr4OLwmav1TeApGXUCnwIJSvss6MqYT8hIySt7YB7R17D/J0
+PO7BXY15Jac3Kw7JwReKEg==</SignatureValue><KeyInfo><KeyValue><RSAKeyValue><Modulus>kE1GHKlz7fSvAUFAP6x/8nhtQ+3bQRjoDRY+L8tkRvAzMOoOe11qA86Oj65OV5uh
+e6cTBTLe7YXaconszej9XTuBtTFRidHYn4d5uTrrW7UADOsixeNg1qJpPRIMqS4r
+lZwYC9GwATlLO9U3oDpoMiCtA2ThWxg0XojEt3gTOJoUUR7IY6Ajb5B4wqdpfXnk
+aUVrnBdRqe3vH0lAAD0OwpBVqUe21hLWhk4ZXRdNIHz5plz+fwgP8aRiImRKqdSM
+nQJkPGdWSvZKr4rrMphigLy8Dg3Cy4XGA1YIVQ5m3UdvzxfqH+3iGXAmYZIj1/29
+bavl/M2puyNC8BxnEXaXkw==</Modulus><Exponent>AQAB</Exponent></RSAKeyValue></KeyValue><X509Data><X509Certificate>MIIHvTCCBaWgAwIBAgIKIVUnIQABAAC9LzANBgkqhkiG9w0BAQsFADCBvzELMAkG
+A1UEBhMCQ0wxHTAbBgNVBAgTFFJlZ2lvbiBNZXRyb3BvbGl0YW5hMREwDwYDVQQH
+EwhTYW50aWFnbzEUMBIGA1UEChMLRS1DRVJUQ0hJTEUxIDAeBgNVBAsTF0F1dG9y
+aWRhZCBDZXJ0aWZpY2Fkb3JhMR4wHAYDVQQDExVFLUNFUlRDSElMRSBDQSBGRVMg
+MDIxJjAkBgkqhkiG9w0BCQEWF3NjbGllbnRlQGUtY2VydGNoaWxlLmNsMB4XDTIy
+MDMzMDE0MDg1N1oXDTI0MDMyOTE0MDg1N1owgbkxCzAJBgNVBAYTAkNMMRIwEAYD
+VQQIDAlMT1MgUsONT1MxETAPBgNVBAcTCFZBTERJVklBMSYwJAYDVQQKEx1NQVJJ
+QSBJTkVTICBDQVNUSUxMTyBGT0lUWklDSzEKMAgGA1UECwwBKjEmMCQGA1UEAxMd
+TUFSSUEgSU5FUyAgQ0FTVElMTE8gRk9JVFpJQ0sxJzAlBgkqhkiG9w0BCQEWGFNF
+UkNPTlBBSUxMQUNPQEdNQUlMLkNPTTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCC
+AQoCggEBAJBNRhypc+30rwFBQD+sf/J4bUPt20EY6A0WPi/LZEbwMzDqDntdagPO
+jo+uTleboXunEwUy3u2F2nKJ7M3o/V07gbUxUYnR2J+Hebk661u1AAzrIsXjYNai
+aT0SDKkuK5WcGAvRsAE5SzvVN6A6aDIgrQNk4VsYNF6IxLd4EziaFFEeyGOgI2+Q
+eMKnaX155GlFa5wXUant7x9JQAA9DsKQValHttYS1oZOGV0XTSB8+aZc/n8ID/Gk
+YiJkSqnUjJ0CZDxnVkr2Sq+K6zKYYoC8vA4NwsuFxgNWCFUOZt1Hb88X6h/t4hlw
+JmGSI9f9vW2r5fzNqbsjQvAcZxF2l5MCAwEAAaOCAr0wggK5MIIBXwYDVR0gBIIB
+VjCCAVIwggFOBggrBgEEAcNSBTCCAUAwPQYIKwYBBQUHAgEWMWh0dHBzOi8vd3d3
+LmUtY2VydGNoaWxlLmNsL3BvbGl0aWNhcy15LXByYWN0aWNhcy8wgf4GCCsGAQUF
+BwICMIHxHoHuAEUAbAAgAHIAZQBzAHAAbwBuAGQAZQByACAAZQBzAHQAZQAgAGYA
+bwByAG0AdQBsAGEAcgBpAG8AIABlAHMAIAB1AG4AIAByAGUAcQB1AGkAcwBpAHQA
+bwAgAGkAbgBkAGkAcwBwAGUAbgBzAGEAYgBsAGUAIABwAGEAcgBhACAAZABhAHIA
+IABpAG4AaQBjAGkAbwAgAGEAbAAgAHAAcgBvAGMAZQBzAG8AIABkAGUAIABjAGUA
+cgB0AGkAZgBpAGMAYQBjAGkA8wBuAC4AIABQAG8AcwB0AGUAcgBpAG8AcgBtAGUA
+bgB0AGUALDAdBgNVHQ4EFgQUvtWyanHBp7OVKhvaw+Sh8KzNfg4wCwYDVR0PBAQD
+AgTwMCMGA1UdEQQcMBqgGAYIKwYBBAHBAQGgDBYKMTU1NzYwNDItNzAfBgNVHSME
+GDAWgBR01iGz9FroLXy7WQZjQ+9ptDqTBDBABgNVHR8EOTA3MDWgM6Axhi9odHRw
+Oi8vY3JsLmVjZXJ0Y2hpbGUuY2wvRS1DRVJUQ0hJTEVDQUZFUzAyLmNybDA9Bggr
+BgEFBQcBAQQxMC8wLQYIKwYBBQUHMAGGIWh0dHA6Ly9vY3NwZmVzLmVjZXJ0Y2hp
+bGUuY2wvb2NzcDA8BgkrBgEEAYI3FQcELzAtBiUrBgEEAYI3FQiB3dJNl9Q6homd
+BoeIzm+Dr8xgRYbvml6G549RAgFkAgEHMCMGA1UdEgQcMBqgGAYIKwYBBAHBAQKg
+DBYKOTY5MjgxODAtNTANBgkqhkiG9w0BAQsFAAOCAgEANjupzCAc6+BpICPpTVaQ
+ekdwELnJSbGGSoEfb5mDofQiC59HstUZik97UWiBCfO2LQfEQ5f/6iwlQoh39sv9
+9NsqnOWDuHs5YvKICg0yv0e70dFxAvDWvt61VUh/TMg5RUQEPoJhtVrmNeamM4bw
+twQC/07dmBxhIbF+zeferUo7We1PFRfF9TSTBTHYGS8vYY85SKZNVN4LYojkxn1a
+ED0NxrkrSmNSirgNFm9JT/uLLIiuD/f9Z9tqzQ2AZZN24auYBeSeBxu8DQ8hxWDE
+2UAZHGembZAuJjLNOekb6TUg/bOqMD77o8lx9LYo4ecXB++L5PJBN8ifut/pnr1G
+gmzXzUBBORM0LvVBdO6K/EvGBhOKBeDxRCmTlLhn6qRlEdrc+W4mzUkin80jZ6lb
+DmD0+DKmq2qhWCBP+BaAvmFiY6cjU/rEPVVJAtbEIu0UmGCoGkS1O1Y5ilFoKoyw
+ObwHhqyl3n38Uj+UOC4Aqbc2kl2mytzWVwJcrGyC96Y1uUktUUAg+2xIwyjQGlSE
+/NY6JYPeZcq9vtMtyIR5Djb7G17wIbwRyTTsaCF+0m4pCKEM3hA/GLMYb1oq+r2v
+ZzlvbrN8Ej4pZLfCHPshoesSzVL8IxkdfwdGbJpH1yR+9jg2Igiaps4o3Yi0F38l
+MUnnT0Bq5hmirhDmaBqjKEw=</X509Certificate></X509Data></KeyInfo></Signature></DTE>
+  </SetDTE>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo xmlns="http://www.w3.org/2000/09/xmldsig#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/><Reference URI="#LibreDTE_SetDoc"><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/><DigestValue>c6GLff2eW0H9PhagkLiGotL6Q3w=</DigestValue></Reference></SignedInfo><SignatureValue>Ty0pjysOpfKPiOjS39CVdxL+XMadtMiac6sFa8l4KX8NonxZWq3WBiu91f4S0Tcg
+grBC88WFTTAAw3V9GaDxqgdxeJFubS9vjF1VhNgjtdhP10KHcK3y3ifBJerYPIYF
+lem95po9XhDzi2CINny0tRHeacpaFA59T3wJzUx9EVLgvq0laye4XYykudPXBKlz
+HWBKmpyKrw4AGQ4WWfzuBvYosONFsIeWmAqLzg+aErXXcWJ4v+YdtG1iJBuBCz68
+lr01/Eed3ANZ/fs0JDBHHEfOSGD79T/cfJYa/fPGRvMQQJ9CTM9miNjLMZAlBavv
+5ymwoVEBEmg5hgPFNtIJHw==</SignatureValue><KeyInfo><KeyValue><RSAKeyValue><Modulus>kE1GHKlz7fSvAUFAP6x/8nhtQ+3bQRjoDRY+L8tkRvAzMOoOe11qA86Oj65OV5uh
+e6cTBTLe7YXaconszej9XTuBtTFRidHYn4d5uTrrW7UADOsixeNg1qJpPRIMqS4r
+lZwYC9GwATlLO9U3oDpoMiCtA2ThWxg0XojEt3gTOJoUUR7IY6Ajb5B4wqdpfXnk
+aUVrnBdRqe3vH0lAAD0OwpBVqUe21hLWhk4ZXRdNIHz5plz+fwgP8aRiImRKqdSM
+nQJkPGdWSvZKr4rrMphigLy8Dg3Cy4XGA1YIVQ5m3UdvzxfqH+3iGXAmYZIj1/29
+bavl/M2puyNC8BxnEXaXkw==</Modulus><Exponent>AQAB</Exponent></RSAKeyValue></KeyValue><X509Data><X509Certificate>MIIHvTCCBaWgAwIBAgIKIVUnIQABAAC9LzANBgkqhkiG9w0BAQsFADCBvzELMAkG
+A1UEBhMCQ0wxHTAbBgNVBAgTFFJlZ2lvbiBNZXRyb3BvbGl0YW5hMREwDwYDVQQH
+EwhTYW50aWFnbzEUMBIGA1UEChMLRS1DRVJUQ0hJTEUxIDAeBgNVBAsTF0F1dG9y
+aWRhZCBDZXJ0aWZpY2Fkb3JhMR4wHAYDVQQDExVFLUNFUlRDSElMRSBDQSBGRVMg
+MDIxJjAkBgkqhkiG9w0BCQEWF3NjbGllbnRlQGUtY2VydGNoaWxlLmNsMB4XDTIy
+MDMzMDE0MDg1N1oXDTI0MDMyOTE0MDg1N1owgbkxCzAJBgNVBAYTAkNMMRIwEAYD
+VQQIDAlMT1MgUsONT1MxETAPBgNVBAcTCFZBTERJVklBMSYwJAYDVQQKEx1NQVJJ
+QSBJTkVTICBDQVNUSUxMTyBGT0lUWklDSzEKMAgGA1UECwwBKjEmMCQGA1UEAxMd
+TUFSSUEgSU5FUyAgQ0FTVElMTE8gRk9JVFpJQ0sxJzAlBgkqhkiG9w0BCQEWGFNF
+UkNPTlBBSUxMQUNPQEdNQUlMLkNPTTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCC
+AQoCggEBAJBNRhypc+30rwFBQD+sf/J4bUPt20EY6A0WPi/LZEbwMzDqDntdagPO
+jo+uTleboXunEwUy3u2F2nKJ7M3o/V07gbUxUYnR2J+Hebk661u1AAzrIsXjYNai
+aT0SDKkuK5WcGAvRsAE5SzvVN6A6aDIgrQNk4VsYNF6IxLd4EziaFFEeyGOgI2+Q
+eMKnaX155GlFa5wXUant7x9JQAA9DsKQValHttYS1oZOGV0XTSB8+aZc/n8ID/Gk
+YiJkSqnUjJ0CZDxnVkr2Sq+K6zKYYoC8vA4NwsuFxgNWCFUOZt1Hb88X6h/t4hlw
+JmGSI9f9vW2r5fzNqbsjQvAcZxF2l5MCAwEAAaOCAr0wggK5MIIBXwYDVR0gBIIB
+VjCCAVIwggFOBggrBgEEAcNSBTCCAUAwPQYIKwYBBQUHAgEWMWh0dHBzOi8vd3d3
+LmUtY2VydGNoaWxlLmNsL3BvbGl0aWNhcy15LXByYWN0aWNhcy8wgf4GCCsGAQUF
+BwICMIHxHoHuAEUAbAAgAHIAZQBzAHAAbwBuAGQAZQByACAAZQBzAHQAZQAgAGYA
+bwByAG0AdQBsAGEAcgBpAG8AIABlAHMAIAB1AG4AIAByAGUAcQB1AGkAcwBpAHQA
+bwAgAGkAbgBkAGkAcwBwAGUAbgBzAGEAYgBsAGUAIABwAGEAcgBhACAAZABhAHIA
+IABpAG4AaQBjAGkAbwAgAGEAbAAgAHAAcgBvAGMAZQBzAG8AIABkAGUAIABjAGUA
+cgB0AGkAZgBpAGMAYQBjAGkA8wBuAC4AIABQAG8AcwB0AGUAcgBpAG8AcgBtAGUA
+bgB0AGUALDAdBgNVHQ4EFgQUvtWyanHBp7OVKhvaw+Sh8KzNfg4wCwYDVR0PBAQD
+AgTwMCMGA1UdEQQcMBqgGAYIKwYBBAHBAQGgDBYKMTU1NzYwNDItNzAfBgNVHSME
+GDAWgBR01iGz9FroLXy7WQZjQ+9ptDqTBDBABgNVHR8EOTA3MDWgM6Axhi9odHRw
+Oi8vY3JsLmVjZXJ0Y2hpbGUuY2wvRS1DRVJUQ0hJTEVDQUZFUzAyLmNybDA9Bggr
+BgEFBQcBAQQxMC8wLQYIKwYBBQUHMAGGIWh0dHA6Ly9vY3NwZmVzLmVjZXJ0Y2hp
+bGUuY2wvb2NzcDA8BgkrBgEEAYI3FQcELzAtBiUrBgEEAYI3FQiB3dJNl9Q6homd
+BoeIzm+Dr8xgRYbvml6G549RAgFkAgEHMCMGA1UdEgQcMBqgGAYIKwYBBAHBAQKg
+DBYKOTY5MjgxODAtNTANBgkqhkiG9w0BAQsFAAOCAgEANjupzCAc6+BpICPpTVaQ
+ekdwELnJSbGGSoEfb5mDofQiC59HstUZik97UWiBCfO2LQfEQ5f/6iwlQoh39sv9
+9NsqnOWDuHs5YvKICg0yv0e70dFxAvDWvt61VUh/TMg5RUQEPoJhtVrmNeamM4bw
+twQC/07dmBxhIbF+zeferUo7We1PFRfF9TSTBTHYGS8vYY85SKZNVN4LYojkxn1a
+ED0NxrkrSmNSirgNFm9JT/uLLIiuD/f9Z9tqzQ2AZZN24auYBeSeBxu8DQ8hxWDE
+2UAZHGembZAuJjLNOekb6TUg/bOqMD77o8lx9LYo4ecXB++L5PJBN8ifut/pnr1G
+gmzXzUBBORM0LvVBdO6K/EvGBhOKBeDxRCmTlLhn6qRlEdrc+W4mzUkin80jZ6lb
+DmD0+DKmq2qhWCBP+BaAvmFiY6cjU/rEPVVJAtbEIu0UmGCoGkS1O1Y5ilFoKoyw
+ObwHhqyl3n38Uj+UOC4Aqbc2kl2mytzWVwJcrGyC96Y1uUktUUAg+2xIwyjQGlSE
+/NY6JYPeZcq9vtMtyIR5Djb7G17wIbwRyTTsaCF+0m4pCKEM3hA/GLMYb1oq+r2v
+ZzlvbrN8Ej4pZLfCHPshoesSzVL8IxkdfwdGbJpH1yR+9jg2Igiaps4o3Yi0F38l
+MUnnT0Bq5hmirhDmaBqjKEw=</X509Certificate></X509Data></KeyInfo></Signature></EnvioDTE>

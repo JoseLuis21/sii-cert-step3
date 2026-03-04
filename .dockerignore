@@ -1,0 +1,16 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+.env.example
+.env.local
+README.md
+.vscode
+.idea
+*.log
+tmp/
+docs/
+.DS_Store
+cert.json
+boleta.json
+command.sh

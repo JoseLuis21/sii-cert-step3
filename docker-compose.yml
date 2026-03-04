@@ -1,0 +1,7 @@
+version: "3.8"
+
+services:
+  api:
+    build: .
+    container_name: ms-dte
+    restart: unless-stopped

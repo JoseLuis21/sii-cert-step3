@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<LibroCompraVenta xmlns="http://www.sii.cl/SiiDte" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sii.cl/SiiDte LibroCVS_v10.xsd" version="1.0">
+  <EnvioLibro ID="LibreDTE_LIBRO_VENTA_769872825_198001_1772570916">
+    <Caratula>
+      <RutEmisorLibro>76987282-5</RutEmisorLibro>
+      <RutEnvia>16654471-8</RutEnvia>
+      <PeriodoTributario>1980-01</PeriodoTributario>
+      <FchResol>2006-01-20</FchResol>
+      <NroResol>102006</NroResol>
+      <TipoOperacion>VENTA</TipoOperacion>
+      <TipoLibro>ESPECIAL</TipoLibro>
+      <TipoEnvio>TOTAL</TipoEnvio>
+      <FolioNotificacion>102006</FolioNotificacion>
+    </Caratula>
+    <ResumenPeriodo>
+      <TotalesPeriodo>
+        <TpoDoc>33</TpoDoc>
+        <TotDoc>4</TotDoc>
+        <TotMntExe>49289</TotMntExe>
+        <TotMntNeto>19674689</TotMntNeto>
+        <TotMntIVA>3738191</TotMntIVA>
+        <TotMntTotal>23462169</TotMntTotal>
+      </TotalesPeriodo>
+      <TotalesPeriodo>
+        <TpoDoc>56</TpoDoc>
+        <TotDoc>1</TotDoc>
+        <TotMntExe>0</TotMntExe>
+        <TotMntNeto>0</TotMntNeto>
+        <TotMntIVA>0</TotMntIVA>
+        <TotMntTotal>0</TotMntTotal>
+      </TotalesPeriodo>
+      <TotalesPeriodo>
+        <TpoDoc>61</TpoDoc>
+        <TotDoc>3</TotDoc>
+        <TotMntExe>35563</TotMntExe>
+        <TotMntNeto>7658405</TotMntNeto>
+        <TotMntIVA>1455097</TotMntIVA>
+        <TotMntTotal>9149065</TotMntTotal>
+      </TotalesPeriodo>
+    </ResumenPeriodo>
+    <TmstFirma>2026-03-03T17:48:36</TmstFirma>
+  </EnvioLibro>
+</LibroCompraVenta>

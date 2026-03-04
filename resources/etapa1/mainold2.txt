@@ -1,0 +1,300 @@
+package main
+
+import (
+	"bufio"
+	"encoding/json"
+	"fmt"
+	"os"
+	"regexp"
+	"strconv"
+	"strings"
+)
+
+type CasoCertificacion struct {
+	Numero          string              `json:"numero"`
+	Documento       string              `json:"documento,omitempty"`
+	Referencia      string              `json:"referencia,omitempty"`
+	RazonReferencia string              `json:"razon_referencia,omitempty"`
+	Items           []ItemCertificacion `json:"items,omitempty"`
+
+	// Descuento global (porcentaje). Ej: 30 => 30%
+	DescuentoGlobal *float64 `json:"descuento_global,omitempty"`
+
+	// Extra opcional: caso referenciado (si viene "CASO 123-4" dentro del texto de referencia)
+	ReferenciaCaso string `json:"referencia_caso,omitempty"`
+}
+
+type ItemCertificacion struct {
+	Nombre         string   `json:"nombre"`
+	Cantidad       int      `json:"cantidad"`
+	PrecioUnitario *int     `json:"precio_unitario,omitempty"`
+	DescuentoItem  *float64 `json:"descuento_item,omitempty"` // porcentaje
+}
+
+var (
+	reCaseHeader = regexp.MustCompile(`^\s*CASO\s+(\d+-\d+)\s*$`)
+	reDocLine    = regexp.MustCompile(`^\s*DOCUMENTO\s+(.+?)\s*$`)
+	reRefLine    = regexp.MustCompile(`^\s*REFERENCIA\s+(.+?)\s*$`)
+	reRazonLine  = regexp.MustCompile(`^\s*RAZON\s+REFERENCIA\s+(.+?)\s*$`)
+
+	// Ej: "DESCUENTO GLOBAL ITEMES AFECTOS             30%"
+	reDescGlobal = regexp.MustCompile(`(?i)^\s*DESCUENTO\s+GLOBAL.*?(\d+(?:[.,]\d+)?)\s*%\s*$`)
+
+	// Detecta header de tabla de items: ahora basta que empiece por ITEM (ya no exige CANTIDAD)
+	reItemsHeader = regexp.MustCompile(`(?i)^\s*ITEM\b.*$`)
+
+	// Separador "======" típico
+	reSeparator = regexp.MustCompile(`^\s*=+\s*$`)
+
+	// Extraer "CASO 1088795-1" desde un texto
+	reRefCaso = regexp.MustCompile(`(?i)\bCASO\s+(\d+-\d+)\b`)
+
+	// Helpers para parsear items por "últimos números"
+	rePercentEnd = regexp.MustCompile(`(?i)\s+(\d+(?:[.,]\d+)?)\s*%\s*$`)
+	reLastIntEnd = regexp.MustCompile(`\s+(\d+)\s*$`)
+	reAllInts    = regexp.MustCompile(`\d+`)
+)
+
+func main() {
+	// Uso:
+	//   go run main.go SETBASICO.txt
+	//   go run main.go SIISetDePruebas769872825.txt
+	path := "SIISetDePruebas769872825.txt"
+	if len(os.Args) > 1 && strings.TrimSpace(os.Args[1]) != "" {
+		path = os.Args[1]
+	}
+
+	casos, err := ParseCertificacionTXTFile(path)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "error: %v\n", err)
+		os.Exit(1)
+	}
+
+	// Enriquecimiento: referencia_caso desde el texto
+	EnrichReferencias(casos)
+
+	out, _ := json.MarshalIndent(casos, "", "  ")
+	fmt.Println(string(out))
+}
+
+func ParseCertificacionTXTFile(path string) ([]CasoCertificacion, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, fmt.Errorf("open file: %w", err)
+	}
+	defer f.Close()
+
+	return ParseCertificacionTXT(bufio.NewScanner(f))
+}
+
+func ParseCertificacionTXT(sc *bufio.Scanner) ([]CasoCertificacion, error) {
+	// Aumentamos buffer por si el txt trae líneas largas
+	const maxCapacity = 1024 * 1024
+	buf := make([]byte, 64*1024)
+	sc.Buffer(buf, maxCapacity)
+
+	var (
+		result  []CasoCertificacion
+		curr    *CasoCertificacion
+		inItems bool
+	)
+
+	flushCurr := func() {
+		if curr == nil {
+			return
+		}
+		curr.Documento = strings.TrimSpace(curr.Documento)
+		curr.Referencia = strings.TrimSpace(curr.Referencia)
+		curr.RazonReferencia = strings.TrimSpace(curr.RazonReferencia)
+		for i := range curr.Items {
+			curr.Items[i].Nombre = strings.TrimSpace(curr.Items[i].Nombre)
+		}
+		result = append(result, *curr)
+		curr = nil
+		inItems = false
+	}
+
+	for sc.Scan() {
+		raw := sc.Text()
+		line := normalizeSpaces(raw)
+		if strings.TrimSpace(line) == "" {
+			continue
+		}
+
+		// 1) Nuevo caso
+		if m := reCaseHeader.FindStringSubmatch(line); m != nil {
+			flushCurr()
+			curr = &CasoCertificacion{Numero: m[1]}
+			continue
+		}
+
+		// Ignora todo fuera de un caso
+		if curr == nil {
+			continue
+		}
+
+		// 2) Separadores típicos
+		if reSeparator.MatchString(line) {
+			continue
+		}
+
+		// 3) Headers clave (si estamos en items y aparece uno de estos, cortamos items)
+		if m := reDocLine.FindStringSubmatch(line); m != nil {
+			curr.Documento = cleanValue(m[1])
+			inItems = false
+			continue
+		}
+		if m := reRefLine.FindStringSubmatch(line); m != nil {
+			curr.Referencia = cleanValue(m[1])
+			inItems = false
+			continue
+		}
+		if m := reRazonLine.FindStringSubmatch(line); m != nil {
+			curr.RazonReferencia = cleanValue(m[1])
+			inItems = false
+			continue
+		}
+		if m := reDescGlobal.FindStringSubmatch(line); m != nil {
+			val := parseFloatFlexible(m[1])
+			curr.DescuentoGlobal = &val
+			// puede venir después de items, no afecta modo
+			continue
+		}
+
+		// 4) Inicio tabla items
+		if reItemsHeader.MatchString(line) {
+			inItems = true
+			continue
+		}
+
+		// 5) Parsear items (modo items)
+		if inItems {
+			if it, ok := parseItemLine(line); ok {
+				curr.Items = append(curr.Items, *it)
+				continue
+			}
+			// Si no matchea, lo ignoramos (hay sets que meten texto suelto dentro del bloque)
+			continue
+		}
+	}
+
+	if err := sc.Err(); err != nil {
+		return nil, fmt.Errorf("scan: %w", err)
+	}
+
+	flushCurr()
+	return result, nil
+}
+
+// parseItemLine robusto:
+// - Asume que el ÚLTIMO entero de la línea es el "valor/precio unitario"
+// - La cantidad (si existe) se toma como el ÚLTIMO entero que quede antes del valor
+// - Si no hay cantidad, se asume 1 (casos "ITEM VALOR UNITARIO")
+// - Permite unidad medida en medio ("2 Hora 2040")
+// - Permite descuento al final ("12%")
+func parseItemLine(line string) (*ItemCertificacion, bool) {
+	line = strings.TrimSpace(line)
+	if line == "" {
+		return nil, false
+	}
+
+	// 1) Descuento al final (opcional)
+	var descuento *float64
+	if m := rePercentEnd.FindStringSubmatch(line); m != nil {
+		d := parseFloatFlexible(m[1])
+		descuento = &d
+
+		// corta el % del final
+		pos := strings.LastIndex(line, "%")
+		if pos > 0 {
+			line = strings.TrimSpace(line[:pos])
+		}
+		// quita el último int (el número del descuento) si quedó al final
+		if mm := reLastIntEnd.FindStringSubmatch(line); mm != nil {
+			line = strings.TrimSpace(line[:len(line)-len(mm[0])])
+		}
+	}
+
+	// 2) Último entero = valor/precio unitario
+	m := reLastIntEnd.FindStringSubmatch(line)
+	if m == nil {
+		return nil, false
+	}
+	valor, err := strconv.Atoi(m[1])
+	if err != nil {
+		return nil, false
+	}
+
+	// prefix = nombre + (cantidad?) + (unidad?)
+	prefix := strings.TrimSpace(line[:len(line)-len(m[0])])
+	if prefix == "" {
+		return nil, false
+	}
+
+	// 3) Cantidad: último entero que quede en prefix
+	ints := reAllInts.FindAllStringIndex(prefix, -1)
+
+	cantidad := 1
+	nombre := prefix
+
+	if len(ints) > 0 {
+		last := ints[len(ints)-1]
+		qStr := prefix[last[0]:last[1]]
+		q, err := strconv.Atoi(qStr)
+		if err == nil {
+			cantidad = q
+			nombre = strings.TrimSpace(prefix[:last[0]])
+		}
+	}
+
+	nombre = cleanValue(nombre)
+	if nombre == "" {
+		return nil, false
+	}
+
+	item := &ItemCertificacion{
+		Nombre:   nombre,
+		Cantidad: cantidad,
+	}
+	item.PrecioUnitario = &valor
+	if descuento != nil {
+		item.DescuentoItem = descuento
+	}
+	return item, true
+}
+
+func EnrichReferencias(casos []CasoCertificacion) {
+	for i := range casos {
+		ref := strings.TrimSpace(casos[i].Referencia)
+		if ref == "" {
+			continue
+		}
+		if m := reRefCaso.FindStringSubmatch(ref); m != nil {
+			casos[i].ReferenciaCaso = m[1]
+		}
+	}
+}
+
+// normalizeSpaces hace el parser resistente a tabs y espacios raros,
+// pero sin destruir tildes/ñ/etc.
+func normalizeSpaces(s string) string {
+	s = strings.ReplaceAll(s, "\t", " ")
+	s = strings.Join(strings.Fields(s), " ")
+	return s
+}
+
+func cleanValue(s string) string {
+	s = strings.TrimSpace(s)
+	s = strings.Join(strings.Fields(s), " ")
+	return s
+}
+
+func parseFloatFlexible(s string) float64 {
+	s = strings.TrimSpace(s)
+	s = strings.ReplaceAll(s, ",", ".")
+	f, err := strconv.ParseFloat(s, 64)
+	if err != nil {
+		return 0
+	}
+	return f
+}

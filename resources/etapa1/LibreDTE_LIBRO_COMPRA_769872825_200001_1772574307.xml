@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<LibroCompraVenta xmlns="http://www.sii.cl/SiiDte" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sii.cl/SiiDte LibroCVS_v10.xsd" version="1.0">
+  <EnvioLibro ID="LibreDTE_LIBRO_COMPRA_769872825_200001_1772574307">
+    <Caratula>
+      <RutEmisorLibro>76987282-5</RutEmisorLibro>
+      <RutEnvia>17240862-1</RutEnvia>
+      <PeriodoTributario>2000-01</PeriodoTributario>
+      <FchResol>2006-01-20</FchResol>
+      <NroResol>102006</NroResol>
+      <TipoOperacion>COMPRA</TipoOperacion>
+      <TipoLibro>MENSUAL</TipoLibro>
+      <TipoEnvio>TOTAL</TipoEnvio>
+      <CodAutRec>josuev</CodAutRec>
+    </Caratula>
+    <ResumenPeriodo>
+      <TotalesPeriodo>
+        <TpoDoc>30</TpoDoc>
+        <TotDoc>2</TotDoc>
+        <TotMntExe>0</TotMntExe>
+        <TotMntNeto>64967</TotMntNeto>
+        <TotMntIVA>6653</TotMntIVA>
+        <TotIVAUsoComun>5691</TotIVAUsoComun>
+        <FctProp>0.6</FctProp>
+        <TotCredIVAUsoComun>3415</TotCredIVAUsoComun>
+        <TotMntTotal>77311</TotMntTotal>
+      </TotalesPeriodo>
+      <TotalesPeriodo>
+        <TpoDoc>33</TpoDoc>
+        <TotDoc>2</TotDoc>
+        <TotMntExe>9612</TotMntExe>
+        <TotMntNeto>19582</TotMntNeto>
+        <TotMntIVA>1644</TotMntIVA>
+        <TotIVANoRec>
+          <CodIVANoRec>4</CodIVANoRec>
+          <TotOpIVANoRec>1</TotOpIVANoRec>
+          <TotMntIVANoRec>2077</TotMntIVANoRec>
+        </TotIVANoRec>
+        <TotMntTotal>32915</TotMntTotal>
+      </TotalesPeriodo>
+      <TotalesPeriodo>
+        <TpoDoc>46</TpoDoc>
+        <TotDoc>1</TotDoc>
+        <TotMntExe>0</TotMntExe>
+        <TotMntNeto>10028</TotMntNeto>
+        <TotMntIVA>1905</TotMntIVA>
+        <TotOtrosImp>
+          <CodImp>15</CodImp>
+          <TotMntImp>1905</TotMntImp>
+        </TotOtrosImp>
+        <TotIVARetTotal>1905</TotIVARetTotal>
+        <TotMntTotal>10028</TotMntTotal>
+      </TotalesPeriodo>
+      <TotalesPeriodo>
+        <TpoDoc>60</TpoDoc>
+        <TotDoc>2</TotDoc>
+        <TotMntExe>0</TotMntExe>
+        <TotMntNeto>9244</TotMntNeto>
+        <TotMntIVA>1757</TotMntIVA>
+        <TotMntTotal>11001</TotMntTotal>
+      </TotalesPeriodo>
+    </ResumenPeriodo>
+    <Detalle>
+      <TpoDoc>30</TpoDoc>
+      <NroDoc>234</NroDoc>
+      <TpoImp>1</TpoImp>
+      <TasaImp>19</TasaImp>
+      <FchDoc>2000-01-01</FchDoc>
+      <RUTDoc>76192083-9</RUTDoc>
+      <MntNeto>35016</MntNeto>
+      <MntIVA>6653</MntIVA>
+      <MntTotal>41669</MntTotal>
+    </Detalle>
+    <Detalle>
+      <TpoDoc>33</TpoDoc>
+      <NroDoc>32</NroDoc>
+      <TpoImp>1</TpoImp>
+      <TasaImp>19</TasaImp>
+      <FchDoc>2000-01-01</FchDoc>
+      <RUTDoc>76192083-9</RUTDoc>
+      <MntExe>9612</MntExe>
+      <MntNeto>8651</MntNeto>
+      <MntIVA>1644</MntIVA>
+      <MntTotal>19907</MntTotal>
+    </Detalle>
+    <Detalle>
+      <TpoDoc>30</TpoDoc>
+      <NroDoc>781</NroDoc>
+      <TpoImp>1</TpoImp>
+      <TasaImp>19</TasaImp>
+      <FchDoc>2000-01-01</FchDoc>
+      <RUTDoc>76192083-9</RUTDoc>
+      <MntNeto>29951</MntNeto>
+      <MntIVA>0</MntIVA>
+      <IVAUsoComun>5691</IVAUsoComun>
+      <MntTotal>35642</MntTotal>
+    </Detalle>
+    <Detalle>
+      <TpoDoc>60</TpoDoc>
+      <NroDoc>451</NroDoc>
+      <TpoImp>1</TpoImp>
+      <TasaImp>19</TasaImp>
+      <FchDoc>2000-01-01</FchDoc>
+      <RUTDoc>76192083-9</RUTDoc>
+      <MntNeto>2809</MntNeto>
+      <MntIVA>534</MntIVA>
+      <MntTotal>3343</MntTotal>
+    </Detalle>
+    <Detalle>
+      <TpoDoc>33</TpoDoc>
+      <NroDoc>67</NroDoc>
+      <TpoImp>1</TpoImp>
+      <TasaImp>19</TasaImp>
+      <FchDoc>2000-01-01</FchDoc>
+      <RUTDoc>76192083-9</RUTDoc>
+      <MntNeto>10931</MntNeto>
+      <MntIVA>0</MntIVA>
+      <IVANoRec>
+        <CodIVANoRec>4</CodIVANoRec>
+        <MntIVANoRec>2077</MntIVANoRec>
+      </IVANoRec>
+      <MntTotal>13008</MntTotal>
+    </Detalle>
+    <Detalle>
+      <TpoDoc>46</TpoDoc>
+      <NroDoc>9</NroDoc>
+      <TpoImp>1</TpoImp>
+      <TasaImp>19</TasaImp>
+      <FchDoc>2000-01-01</FchDoc>
+      <RUTDoc>76192083-9</RUTDoc>
+      <MntNeto>10028</MntNeto>
+      <MntIVA>1905</MntIVA>
+      <OtrosImp>
+        <CodImp>15</CodImp>
+        <TasaImp>19</TasaImp>
+        <MntImp>1905</MntImp>
+      </OtrosImp>
+      <IVARetTotal>1905</IVARetTotal>
+      <MntTotal>10028</MntTotal>
+    </Detalle>
+    <Detalle>
+      <TpoDoc>60</TpoDoc>
+      <NroDoc>211</NroDoc>
+      <TpoImp>1</TpoImp>
+      <TasaImp>19</TasaImp>
+      <FchDoc>2000-01-01</FchDoc>
+      <RUTDoc>76192083-9</RUTDoc>
+      <MntNeto>6435</MntNeto>
+      <MntIVA>1223</MntIVA>
+      <MntTotal>7658</MntTotal>
+    </Detalle>
+    <TmstFirma>2026-03-03T18:45:07</TmstFirma>
+  </EnvioLibro>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo xmlns="http://www.w3.org/2000/09/xmldsig#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/><Reference URI="#LibreDTE_LIBRO_COMPRA_769872825_200001_1772574307"><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/><DigestValue>5+5yyW8QLB4Mb+APbJGj48y4rrM=</DigestValue></Reference></SignedInfo><SignatureValue>He/GuB3xGiPDJRErcQStEDBJDWryIkiq0G8bDyRmulF0TXHn9A9ytMgEVFOodnxV
+puSG+/lFdzlr3DO2ut6Lj7fCGOUQcilEFqMCyPkA2jCoCJBAJz6uVO6Tmc2wQSfw
+8ZnTo546WpliPM2hK/UYxfZRGu7Xc92EAHx90SpxWj+Tv86pWiktQ+ysJE7HdY9x
+h4biSP+F4zuF8PzRmroxK3OxVJXdEGYdfG2kshmV+3nQHsym/TwLMDVbvdp7XeJW
+Jt8xhxVk1b+9hiuYrxUM0n75IW956hWpY9MJChBVIr3kubkYdPyDfY3Nrw1pPY8M
+i+updmmPUzs7cM4NYM59dQ==</SignatureValue><KeyInfo><KeyValue><RSAKeyValue><Modulus>lqoKV5+fGY5DnniQPYyheqSfGlMC7nXIJI1XVKhsdL2HuK1cyeeKlsrCIq7WHNS2
+vZYeXAX3J0lszigjqSqJgiKibYMDdXWwWo8PeyGfcLSeczlIzC95Tf8A0BuJm5/E
+igigpKw/YsXysrEmO8KOho57KT92v0nUJtUJJgivjGG4BUt41WXDJr5yWeOAxOH7
+fx6ZU3y78RUd5UCpAQz/EUE+l6c5QWyb+M4qwmS/hh9DlV481I+f5uxeQgQbjmcd
+swefCxokBx91yqe9I4xJmAXELSy1S+b0rWy6zR5WVIp+WmWek7LWu4UAdQAJdL7t
+mXUM2Bc0JXFq7V4ptw7P/w==</Modulus><Exponent>AQAB</Exponent></RSAKeyValue></KeyValue><X509Data><X509Certificate>MIIGUTCCBTmgAwIBAgIEdi6/2zANBgkqhkiG9w0BAQsFADCBuDELMAkGA1UEBhMC
+Q0wxJDAiBgNVBAoMG1RydXN0IFNlcnZpY2UgUHJvdmlkZXIgU1BBLjFLMEkGA1UE
+AwxCRmlybWEuRGlnaXRhbCBBdXRvcmlkYWQgQ2VydGlmaWNhZG9yYSBDbGFzZSAy
+IFBlcnNvbmEgTmF0dXJhbCAtIEcxMSEwHwYJKoZIhvcNAQkBFhJpbmZvQGZpcm1h
+LmRpZ2l0YWwxEzARBgNVBAUTCjc2NDY3MzIyLTAwHhcNMjQwMjE1MTM1NjQ5WhcN
+MjcwMjE0MTM1NjQ5WjBqMQswCQYDVQQGEwJDTDEiMCAGA1UEAwwZQWxlamFuZHJv
+IEplc3VzIENlYSBQZXJlejEiMCAGCSqGSIb3DQEJARYTcHJvZHVjY2lvbkBiaWNv
+bS5jbDETMBEGA1UEBRMKMTcyNDA4NjItMTCCASIwDQYJKoZIhvcNAQEBBQADggEP
+ADCCAQoCggEBAJaqClefnxmOQ554kD2MoXqknxpTAu51yCSNV1SobHS9h7itXMnn
+ipbKwiKu1hzUtr2WHlwF9ydJbM4oI6kqiYIiom2DA3V1sFqPD3shn3C0nnM5SMwv
+eU3/ANAbiZufxIoIoKSsP2LF8rKxJjvCjoaOeyk/dr9J1CbVCSYIr4xhuAVLeNVl
+wya+clnjgMTh+38emVN8u/EVHeVAqQEM/xFBPpenOUFsm/jOKsJkv4YfQ5VePNSP
+n+bsXkIEG45nHbMHnwsaJAcfdcqnvSOMSZgFxC0stUvm9K1sus0eVlSKflplnpOy
+1ruFAHUACXS+7Zl1DNgXNCVxau1eKbcOz/8CAwEAAaOCAq4wggKqMAkGA1UdEwQC
+MAAwHwYDVR0jBBgwFoAU6cxEAu9esQWpfT/dcHY35H5noGQwIwYDVR0SBBwwGqAY
+BggrBgEEAcEBAqAMFgo3NjQ2NzMyMi0wMCMGA1UdEQQcMBqgGAYIKwYBBAHBAQGg
+DBYKMTcyNDA4NjItMTCByAYDVR0gBIHAMIG9MIG6BgorBgEEAYOnbgEEMIGrMCkG
+CCsGAQUFBwIBFh1odHRwczovL3d3dy5maXJtYS5kaWdpdGFsL2NwczB+BggrBgEF
+BQcCAjByHnAAQwBlAHIAdABpAGYAaQBjAGEAZABvACAAcABhAHIAYQAgAHUAcwBv
+ACAAVAByAGkAYgB1AHQAYQByAGkAbwAsACAAQwBvAG0AZQByAGMAaQBvACwAIABQ
+AGEAZwBvAHMAIAB5ACAATwB0AHIAbwBzMB0GA1UdJQQWMBQGCCsGAQUFBwMCBggr
+BgEFBQcDBDCCAQcGA1UdHwSB/zCB/DCB+aA2oDSGMmh0dHA6Ly9jcmwuZmlybWEu
+ZGlnaXRhbC9jbGFzZTJmaXJtYWRpZ2l0YWwtRzEuY3JsooG+pIG7MIG4MQswCQYD
+VQQGEwJDTDEkMCIGA1UECgwbVHJ1c3QgU2VydmljZSBQcm92aWRlciBTUEEuMUsw
+SQYDVQQDDEJGaXJtYS5EaWdpdGFsIEF1dG9yaWRhZCBDZXJ0aWZpY2Fkb3JhIENs
+YXNlIDIgUGVyc29uYSBOYXR1cmFsIC0gRzExITAfBgkqhkiG9w0BCQEWEmluZm9A
+ZmlybWEuZGlnaXRhbDETMBEGA1UEBRMKNzY0NjczMjItMDAdBgNVHQ4EFgQUoQ4M
+3rYr5J5RSfsJTr85RevcooMwCwYDVR0PBAQDAgSwMBEGCWCGSAGG+EIBAQQEAwIF
+oDANBgkqhkiG9w0BAQsFAAOCAQEARb17TBvcadnTGOwBTCooVloHByUsqsc7RVSt
++xPNhq7MWb5hhMnn7EkWOkkLzKpjFL/2WQiWDBp43r8Kyc6TtA6Kj2s3f4h6h+tb
+s7eIy2eY5eUJcmKND0kzmTmwWfrA1IzvmKD3zRsBtjYHCxkqG/05hXcX5R2rW9xR
+GM2Q3dVehJg0YkltOErpEmnGInevHIZIvPTlV0+QbM5EHUAfwwsBYC/KnIrs4vus
+58fI8qILlJxqBnaUtyESEByEnjF8Um4dMmFstL+ODst0elm9kwBtuMbrRHz9MGUD
+tkqVJ6vR9KwEwx1n7tYa05L5MXyUH+gDIsH4h25JvsbcKdZ+3Q==</X509Certificate></X509Data></KeyInfo></Signature></LibroCompraVenta>

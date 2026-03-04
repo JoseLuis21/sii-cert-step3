@@ -1,0 +1,66 @@
+[
+  {
+    "Encabezado": {
+      "IdDoc": {
+        "TipoDTE": 33
+      }
+    },
+    "Detalle": [
+      {
+        "NmbItem": "Ubiquiti Loco M5",
+        "QtyItem": 2,
+        "PrcItem": 35000
+      }
+    ]
+  },
+  {
+    "Encabezado": {
+      "IdDoc": {
+        "TipoDTE": 61
+      },
+      "Totales": {
+        "MntNeto": 0,
+        "TasaIVA": 19,
+        "IVA": 0,
+        "MntTotal": 0
+      }
+    },
+    "Detalle": [
+      {
+        "NmbItem": "Ubiquiti Loco M5",
+        "QtyItem": 1,
+        "PrcItem": 35000
+      }
+    ],
+    "Referencia": {
+      "TpoDocRef": 33,
+      "CodRef": 3,
+      "RazonRef": "Devolucion mercaderia"
+    }
+  },
+  {
+    "Encabezado": {
+      "IdDoc": {
+        "TipoDTE": 56
+      },
+      "Totales": {
+        "MntNeto": 0,
+        "TasaIVA": 19,
+        "IVA": 0,
+        "MntTotal": 0
+      }
+    },
+    "Detalle": [
+      {
+        "NmbItem": "Ubiquiti Loco M2",
+        "QtyItem": 1,
+        "PrcItem": 35000
+      }
+    ],
+    "Referencia": {
+      "TpoDocRef": 61,
+      "CodRef": 1,
+      "RazonRef": "Anula nota de credito electronica"
+    }
+  }
+]

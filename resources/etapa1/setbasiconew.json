@@ -1,0 +1,117 @@
+[
+  {
+    "numero": "1088795-1",
+    "documento": "FACTURA ELECTRONICA",
+    "items": [
+      {
+        "nombre": "Cajón AFECTO",
+        "cantidad": 189,
+        "precio_unitario": 4675
+      },
+      {
+        "nombre": "Relleno AFECTO",
+        "cantidad": 79,
+        "precio_unitario": 7817
+      }
+    ]
+  },
+  {
+    "numero": "1088795-2",
+    "documento": "FACTURA ELECTRONICA",
+    "items": [
+      {
+        "nombre": "Pañuelo AFECTO",
+        "cantidad": 1001,
+        "precio_unitario": 7697,
+        "descuento_item": 12
+      },
+      {
+        "nombre": "ITEM 2 AFECTO",
+        "cantidad": 953,
+        "precio_unitario": 6742,
+        "descuento_item": 31
+      }
+    ]
+  },
+  {
+    "numero": "1088795-3",
+    "documento": "FACTURA ELECTRONICA",
+    "items": [
+      {
+        "nombre": "Pintura B\u0026W AFECTO",
+        "cantidad": 99,
+        "precio_unitario": 8818
+      },
+      {
+        "nombre": "ITEM 2 AFECTO",
+        "cantidad": 277,
+        "precio_unitario": 4673
+      },
+      {
+        "nombre": "ITEM 3 SERVICIO EXENTO",
+        "cantidad": 1,
+        "precio_unitario": 35563
+      }
+    ]
+  },
+  {
+    "numero": "1088795-4",
+    "documento": "FACTURA ELECTRONICA",
+    "items": [
+      {
+        "nombre": "ITEM 1 AFECTO",
+        "cantidad": 568,
+        "precio_unitario": 7879
+      },
+      {
+        "nombre": "ITEM 2 AFECTO",
+        "cantidad": 240,
+        "precio_unitario": 9881
+      },
+      {
+        "nombre": "ITEM 3 SERVICIO EXENTO",
+        "cantidad": 2,
+        "precio_unitario": 6863
+      }
+    ],
+    "descuento_global": 30
+  },
+  {
+    "numero": "1088795-5",
+    "documento": "NOTA DE CREDITO ELECTRONICA",
+    "referencia": "FACTURA ELECTRONICA CORRESPONDIENTE A CASO 1088795-1",
+    "razon_referencia": "CORRIGE GIRO DEL RECEPTOR",
+    "referencia_caso": "1088795-1"
+  },
+  {
+    "numero": "1088795-6",
+    "documento": "NOTA DE CREDITO ELECTRONICA",
+    "referencia": "FACTURA ELECTRONICA CORRESPONDIENTE A CASO 1088795-2",
+    "razon_referencia": "DEVOLUCION DE MERCADERIAS",
+    "items": [
+      {
+        "nombre": "Pañuelo AFECTO",
+        "cantidad": 367
+      },
+      {
+        "nombre": "ITEM 2 AFECTO",
+        "cantidad": 646
+      }
+    ],
+    "referencia_caso": "1088795-2"
+  },
+  {
+    "numero": "1088795-7",
+    "documento": "NOTA DE CREDITO ELECTRONICA",
+    "referencia": "FACTURA ELECTRONICA CORRESPONDIENTE A CASO 1088795-3",
+    "razon_referencia": "ANULA FACTURA",
+    "referencia_caso": "1088795-3"
+  },
+  {
+    "numero": "1088795-8",
+    "documento": "NOTA DE DEBITO ELECTRONICA",
+    "referencia": "NOTA DE CREDITO ELECTRONICA CORRESPONDIENTE A CASO 1088795-5",
+    "razon_referencia": "ANULA NOTA DE CREDITO ELECTRONICA",
+    "referencia_caso": "1088795-5"
+  }
+]
