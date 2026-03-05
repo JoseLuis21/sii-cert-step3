@@ -374,7 +374,7 @@ func buildXMLArtifactKey(certificationID, localPath string) string {
 	return fmt.Sprintf("certifications/%s/%s", certificationID, fileName)
 }
 
-func uploadFileToR2(ctx context.Context, r2Client interface {
+func uploadFileToS3(ctx context.Context, s3Client interface {
 	UploadFile(ctx context.Context, key string, body io.Reader, contentType string) error
 }, localPath, objectKey, contentType string) error {
 	file, err := os.Open(localPath)
@@ -383,8 +383,8 @@ func uploadFileToR2(ctx context.Context, r2Client interface {
 	}
 	defer file.Close()
 
-	if err := r2Client.UploadFile(ctx, objectKey, file, contentType); err != nil {
-		return fmt.Errorf("upload %s to r2 key %s: %w", localPath, objectKey, err)
+	if err := s3Client.UploadFile(ctx, objectKey, file, contentType); err != nil {
+		return fmt.Errorf("upload %s to s3 key %s: %w", localPath, objectKey, err)
 	}
 	return nil
 }

@@ -86,29 +86,29 @@ func (c *Stage3Controller) Process(ctx context.Context, body []byte) (string, er
 		return "", err
 	}
 
-	recepcionR2Key := buildXMLArtifactKey(certificationID, recepcionPath)
-	recibosR2Key := buildXMLArtifactKey(certificationID, recibosPath)
-	resultadoR2Key := buildXMLArtifactKey(certificationID, resultadoPath)
+	recepcionS3Key := buildXMLArtifactKey(certificationID, recepcionPath)
+	recibosS3Key := buildXMLArtifactKey(certificationID, recibosPath)
+	resultadoS3Key := buildXMLArtifactKey(certificationID, resultadoPath)
 
-	if err := uploadFileToR2(ctx, c.container.R2, recepcionPath, recepcionR2Key, "application/xml; charset=ISO-8859-1"); err != nil {
-		return "", fmt.Errorf("upload stage3 recepcion dte to r2: %w", err)
+	if err := uploadFileToS3(ctx, c.container.S3, recepcionPath, recepcionS3Key, "application/xml; charset=ISO-8859-1"); err != nil {
+		return "", fmt.Errorf("upload stage3 recepcion dte to s3: %w", err)
 	}
-	if err := uploadFileToR2(ctx, c.container.R2, recibosPath, recibosR2Key, "application/xml; charset=ISO-8859-1"); err != nil {
-		return "", fmt.Errorf("upload stage3 envio recibos to r2: %w", err)
+	if err := uploadFileToS3(ctx, c.container.S3, recibosPath, recibosS3Key, "application/xml; charset=ISO-8859-1"); err != nil {
+		return "", fmt.Errorf("upload stage3 envio recibos to s3: %w", err)
 	}
-	if err := uploadFileToR2(ctx, c.container.R2, resultadoPath, resultadoR2Key, "application/xml; charset=ISO-8859-1"); err != nil {
-		return "", fmt.Errorf("upload stage3 resultado dte to r2: %w", err)
+	if err := uploadFileToS3(ctx, c.container.S3, resultadoPath, resultadoS3Key, "application/xml; charset=ISO-8859-1"); err != nil {
+		return "", fmt.Errorf("upload stage3 resultado dte to s3: %w", err)
 	}
 
 	artifacts := domain_certification.Stage3XMLArtifacts{
-		RecepcionDTEXMLKey: recepcionR2Key,
-		RecepcionDTEXMLURL: c.container.Config.PublicXMLURL(recepcionR2Key),
+		RecepcionDTEXMLKey:  recepcionS3Key,
+		RecepcionDTEXMLURL:  c.container.Config.PublicXMLURL(recepcionS3Key),
 		RecepcionDTEXMLPath: recepcionPath,
-		EnvioRecibosXMLKey: recibosR2Key,
-		EnvioRecibosXMLURL: c.container.Config.PublicXMLURL(recibosR2Key),
+		EnvioRecibosXMLKey:  recibosS3Key,
+		EnvioRecibosXMLURL:  c.container.Config.PublicXMLURL(recibosS3Key),
 		EnvioRecibosXMLPath: recibosPath,
-		ResultadoDTEXMLKey: resultadoR2Key,
-		ResultadoDTEXMLURL: c.container.Config.PublicXMLURL(resultadoR2Key),
+		ResultadoDTEXMLKey:  resultadoS3Key,
+		ResultadoDTEXMLURL:  c.container.Config.PublicXMLURL(resultadoS3Key),
 		ResultadoDTEXMLPath: resultadoPath,
 	}
 	if err := c.container.CertificationService.UpdateStage3XMLArtifacts(ctx, certificationID, artifacts); err != nil {
@@ -118,7 +118,7 @@ func (c *Stage3Controller) Process(ctx context.Context, body []byte) (string, er
 		return "", fmt.Errorf("update processing status to finish: %w", err)
 	}
 
-	c.emitEventAsync(certificationID, "stage_3_generated", fmt.Sprintf("Etapa 3 generada y subida a R2: %s | %s | %s", recepcionR2Key, recibosR2Key, resultadoR2Key))
+	c.emitEventAsync(certificationID, "xml_s3_uploaded", fmt.Sprintf("Etapa 3 generada y subida a S3: %s | %s | %s", recepcionS3Key, recibosS3Key, resultadoS3Key))
 	return certification.ID.Hex(), nil
 }
 

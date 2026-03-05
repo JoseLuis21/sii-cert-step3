@@ -16,9 +16,9 @@ import (
 	services_set_txt_parse "github.com/JoseLuis21/sii-cert-step3/internal/core/set_txt_parse/services"
 	services_sii "github.com/JoseLuis21/sii-cert-step3/internal/core/sii/services"
 	"github.com/JoseLuis21/sii-cert-step3/internal/driving/handler"
-	"github.com/JoseLuis21/sii-cert-step3/internal/libraries/cloudflare"
 	"github.com/JoseLuis21/sii-cert-step3/internal/libraries/mongodb"
 	"github.com/JoseLuis21/sii-cert-step3/internal/libraries/rabbitmq"
+	"github.com/JoseLuis21/sii-cert-step3/internal/libraries/s3storage"
 
 	"github.com/joho/godotenv"
 )
@@ -77,11 +77,14 @@ func run() error {
 		}
 	}()
 
-	r2Client, err := cloudflare.NewR2Client(ctx, &cloudflare.R2ClientParams{
-		AccessKeyID:     cfg.R2AccessKeyID,
-		SecretAccessKey: cfg.R2SecretAccessKey,
-		Endpoint:        cfg.R2Endpoint,
-		Bucket:          cfg.R2BucketName,
+	s3Client, err := s3storage.NewS3Client(ctx, &s3storage.S3ClientParams{
+		AccessKeyID:     cfg.S3AccessKeyID,
+		SecretAccessKey: cfg.S3SecretAccessKey,
+		Region:          cfg.S3Region,
+		Endpoint:        cfg.S3Endpoint,
+		Bucket:          cfg.S3BucketName,
+		UsePathStyle:    cfg.S3UsePathStyle,
+		PublicRead:      cfg.S3PublicRead,
 	})
 	if err != nil {
 		return err
@@ -92,7 +95,7 @@ func run() error {
 	setTxtParseService := services_set_txt_parse.NewSetTxtParseService()
 	siiService := services_sii.NewSiiService()
 
-	appContainer := container.NewContainer(mongoClient, rabbitmqClient, r2Client, certificationService, setTxtParseService, siiService, cfg)
+	appContainer := container.NewContainer(mongoClient, rabbitmqClient, s3Client, certificationService, setTxtParseService, siiService, cfg)
 	h := handler.NewStage3Handler(appContainer)
 
 	err = h.Run(ctx)

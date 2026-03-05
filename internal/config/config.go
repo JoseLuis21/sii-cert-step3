@@ -14,6 +14,7 @@ const (
 	defaultStatusQueue     = "dte_status"
 	defaultStage3Queue     = "certificacion-stage3"
 	defaultSIIInsecureProd = false
+	defaultS3Region        = "us-east-1"
 )
 
 type Config struct {
@@ -23,11 +24,14 @@ type Config struct {
 	MongoURI      string
 	MongoDatabase string
 
-	R2AccessKeyID     string
-	R2SecretAccessKey string
-	R2Endpoint        string
-	R2PublicEndpoint  string
-	R2BucketName      string
+	S3AccessKeyID     string
+	S3SecretAccessKey string
+	S3Region          string
+	S3Endpoint        string
+	S3PublicEndpoint  string
+	S3BucketName      string
+	S3UsePathStyle    bool
+	S3PublicRead      bool
 
 	MaxProcessAttempts int
 	DLQQueueName       string
@@ -44,19 +48,17 @@ func Load() (Config, error) {
 		MongoURI:      strings.TrimSpace(os.Getenv("MONGO_DB_URI")),
 		MongoDatabase: strings.TrimSpace(os.Getenv("MONGO_DB_DATABASE")),
 
-		R2AccessKeyID:     strings.TrimSpace(os.Getenv("R2_ACCESS_KEY_ID")),
-		R2SecretAccessKey: strings.TrimSpace(os.Getenv("R2_SECRET_ACCESS_KEY")),
-		R2Endpoint:        strings.TrimSpace(os.Getenv("R2_ENDPOINT")),
-		R2PublicEndpoint:  strings.TrimRight(strings.TrimSpace(os.Getenv("R2_ENDPOINT_PUBLIC")), "/"),
+		S3AccessKeyID:     envWithFallback("S3_ACCESS_KEY_ID", "R2_ACCESS_KEY_ID"),
+		S3SecretAccessKey: envWithFallback("S3_SECRET_ACCESS_KEY", "R2_SECRET_ACCESS_KEY"),
+		S3Region:          envWithDefault("S3_REGION", defaultS3Region),
+		S3Endpoint:        envWithFallback("S3_ENDPOINT", "R2_ENDPOINT"),
+		S3PublicEndpoint:  strings.TrimRight(envWithFallback("S3_ENDPOINT_PUBLIC", "R2_ENDPOINT_PUBLIC"), "/"),
 
 		DLQQueueName:       envWithDefault("INVOICES_DLQ_QUEUE", defaultDLQQueue),
 		DTEStatusQueueName: envWithDefault("DTE_STATUS_QUEUE", defaultStatusQueue),
 	}
 
-	cfg.R2BucketName = strings.TrimSpace(os.Getenv("R2_BUCKET"))
-	if cfg.R2BucketName == "" {
-		cfg.R2BucketName = strings.TrimSpace(os.Getenv("R2_BUCKET_NAME"))
-	}
+	cfg.S3BucketName = envWithFallback("S3_BUCKET", "R2_BUCKET", "R2_BUCKET_NAME")
 
 	if cfg.MongoDatabase == "" {
 		cfg.MongoDatabase = defaultMongoDatabase
@@ -64,6 +66,26 @@ func Load() (Config, error) {
 
 	if cfg.Queue == "" {
 		cfg.Queue = defaultStage3Queue
+	}
+
+	s3PathStyleRaw := strings.TrimSpace(os.Getenv("S3_USE_PATH_STYLE"))
+	if s3PathStyleRaw == "" {
+		cfg.S3UsePathStyle = cfg.S3Endpoint != ""
+	} else {
+		parsed, err := strconv.ParseBool(s3PathStyleRaw)
+		if err != nil {
+			return Config{}, fmt.Errorf("S3_USE_PATH_STYLE must be a boolean")
+		}
+		cfg.S3UsePathStyle = parsed
+	}
+
+	s3PublicReadRaw := strings.TrimSpace(os.Getenv("S3_PUBLIC_READ"))
+	if s3PublicReadRaw != "" {
+		parsed, err := strconv.ParseBool(s3PublicReadRaw)
+		if err != nil {
+			return Config{}, fmt.Errorf("S3_PUBLIC_READ must be a boolean")
+		}
+		cfg.S3PublicRead = parsed
 	}
 
 	maxAttemptsRaw := strings.TrimSpace(os.Getenv("MAX_PROCESS_ATTEMPTS"))
@@ -105,10 +127,34 @@ func (c Config) ShouldUseInsecureTLS(siiEnv string) bool {
 }
 
 func (c Config) PublicXMLURL(key string) string {
-	if c.R2PublicEndpoint == "" {
+	trimmedKey := strings.TrimPrefix(strings.TrimSpace(key), "/")
+	if trimmedKey == "" {
 		return ""
 	}
-	return fmt.Sprintf("%s/%s", c.R2PublicEndpoint, strings.TrimPrefix(key, "/"))
+
+	if c.S3PublicEndpoint != "" {
+		return fmt.Sprintf("%s/%s", c.S3PublicEndpoint, trimmedKey)
+	}
+
+	if c.S3Endpoint == "" {
+		if c.S3BucketName == "" || c.S3Region == "" {
+			return ""
+		}
+		if c.S3Region == "us-east-1" {
+			return fmt.Sprintf("https://%s.s3.amazonaws.com/%s", c.S3BucketName, trimmedKey)
+		}
+		return fmt.Sprintf("https://%s.s3.%s.amazonaws.com/%s", c.S3BucketName, c.S3Region, trimmedKey)
+	}
+
+	endpoint := strings.TrimRight(c.S3Endpoint, "/")
+	if !strings.Contains(endpoint, "://") {
+		endpoint = "https://" + endpoint
+	}
+
+	if c.S3UsePathStyle {
+		return fmt.Sprintf("%s/%s/%s", endpoint, c.S3BucketName, trimmedKey)
+	}
+	return fmt.Sprintf("%s/%s", endpoint, trimmedKey)
 }
 
 func (c Config) validateRequired() error {
@@ -120,17 +166,17 @@ func (c Config) validateRequired() error {
 	if c.MongoURI == "" {
 		missing = append(missing, "MONGO_DB_URI")
 	}
-	if c.R2AccessKeyID == "" {
-		missing = append(missing, "R2_ACCESS_KEY_ID")
+	if c.S3AccessKeyID == "" {
+		missing = append(missing, "S3_ACCESS_KEY_ID (or R2_ACCESS_KEY_ID)")
 	}
-	if c.R2SecretAccessKey == "" {
-		missing = append(missing, "R2_SECRET_ACCESS_KEY")
+	if c.S3SecretAccessKey == "" {
+		missing = append(missing, "S3_SECRET_ACCESS_KEY (or R2_SECRET_ACCESS_KEY)")
 	}
-	if c.R2Endpoint == "" {
-		missing = append(missing, "R2_ENDPOINT")
+	if c.S3Region == "" {
+		missing = append(missing, "S3_REGION")
 	}
-	if c.R2BucketName == "" {
-		missing = append(missing, "R2_BUCKET (or R2_BUCKET_NAME)")
+	if c.S3BucketName == "" {
+		missing = append(missing, "S3_BUCKET (or R2_BUCKET or R2_BUCKET_NAME)")
 	}
 
 	if len(missing) > 0 {
@@ -145,4 +191,14 @@ func envWithDefault(key, def string) string {
 		return def
 	}
 	return val
+}
+
+func envWithFallback(keys ...string) string {
+	for _, key := range keys {
+		val := strings.TrimSpace(os.Getenv(key))
+		if val != "" {
+			return val
+		}
+	}
+	return ""
 }
