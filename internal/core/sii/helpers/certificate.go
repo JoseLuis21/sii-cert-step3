@@ -152,6 +152,52 @@ func normalizeCertificateRut(rawRut string) string {
 	return FormatRut(cleanedRut)
 }
 
+func extractCertificateRut(cert *x509.Certificate) string {
+	candidates := []string{
+		cert.Subject.SerialNumber,
+		cert.Subject.CommonName,
+		getFirstValue(cert.Subject.Organization),
+	}
+
+	for _, name := range cert.Subject.Names {
+		candidates = append(candidates, fmt.Sprint(name.Value))
+	}
+
+	for _, candidate := range candidates {
+		if rut := normalizeCertificateRut(candidate); rut != "" {
+			return rut
+		}
+	}
+
+	for _, ext := range cert.Extensions {
+		if ext.Id.String() != "2.5.29.17" {
+			continue
+		}
+		if rut := extractRutFromExtensionValue(ext.Value); rut != "" {
+			return rut
+		}
+	}
+
+	return ""
+}
+
+func extractRutFromExtensionValue(raw []byte) string {
+	if len(raw) == 0 {
+		return ""
+	}
+
+	if rut := normalizeCertificateRut(string(raw)); rut != "" {
+		return rut
+	}
+
+	withoutNullBytes := bytes.ReplaceAll(raw, []byte{0x00}, nil)
+	if rut := normalizeCertificateRut(string(withoutNullBytes)); rut != "" {
+		return rut
+	}
+
+	return ""
+}
+
 // getCertificateWithPKCS12 intenta decodificar el certificado usando go-pkcs12
 func getCertificateWithPKCS12(pfxData []byte, password string) (*x509.Certificate, error) {
 	_, cert, _, err := pkcs12.DecodeChain(pfxData, password)
@@ -168,15 +214,22 @@ func getCertificateWithPKCS12(pfxData []byte, password string) (*x509.Certificat
 // getCertificateWithOpenSSL intenta decodificar el certificado usando openssl via CLI
 func getCertificateWithOpenSSL(pfxData []byte, password string) (*x509.Certificate, error) {
 	// Guardar temporalmente el archivo .pfx
-	tmpPfx := "temp_cert.pfx"
-	err := os.WriteFile(tmpPfx, pfxData, 0600)
+	tmpFile, err := os.CreateTemp("", "cert-*.pfx")
 	if err != nil {
-		return nil, fmt.Errorf("failed to write temp file: %w", err)
+		return nil, fmt.Errorf("create temp cert file: %w", err)
 	}
+	tmpPfx := tmpFile.Name()
 	defer os.Remove(tmpPfx)
+	if _, err := tmpFile.Write(pfxData); err != nil {
+		tmpFile.Close()
+		return nil, fmt.Errorf("write temp cert file: %w", err)
+	}
+	if err := tmpFile.Close(); err != nil {
+		return nil, fmt.Errorf("close temp cert file: %w", err)
+	}
 
 	// Extraer PEM usando openssl
-	cmd := exec.Command("openssl", "pkcs12", "-in", tmpPfx, "-clcerts", "-nokeys", "-passin", "pass:"+password+" -legacy")
+	cmd := exec.Command("openssl", "pkcs12", "-legacy", "-in", tmpPfx, "-clcerts", "-nokeys", "-passin", "pass:"+password)
 	var out bytes.Buffer
 	cmd.Stdout = &out
 	cmd.Stderr = &out
@@ -209,7 +262,7 @@ func extractCertificateInfo(cert *x509.Certificate) InfoCertificate {
 
 	info := InfoCertificate{
 		// Subject
-		Rut:                cert.Subject.SerialNumber,
+		Rut:                extractCertificateRut(cert),
 		Name:               cert.Subject.CommonName,
 		Organization:       getFirstValue(cert.Subject.Organization),
 		OrganizationalUnit: getFirstValue(cert.Subject.OrganizationalUnit),
